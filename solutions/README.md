@@ -1,8 +1,8 @@
 # Solutions
 
-Use the [contest index](../README.md#contest-index) to browse by round, or use the [topic index](by-topic.md) to find problems with specific Codeforces tags.
+Browse by round in the [contest index](../README.md#-browse-by-contest), by difficulty in the [problem index](../README.md#-problem-index), or by Codeforces tag in [Browse by Topic](../by-topic/README.md).
 
-Each contest folder has a README listing its problems. A path such as `862/B/` points to problem B from contest 862.
+A path such as `862/B/` points to problem B from contest 862.
 
 | File in a problem folder | Purpose |
 | --- | --- |
@@ -10,3 +10,7 @@ Each contest folder has a README listing its problems. A path such as `862/B/` p
 | `sol.cpp` | Original accepted C++ source. |
 | `explanation.md` | English write-up once generated. |
 | `problem.json` | Codeforces metadata used for the indexes. |
+
+---
+
+<sub>Part of <a href="../README.md">Codeforces Solutions</a></sub>

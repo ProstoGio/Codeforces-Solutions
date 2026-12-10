@@ -3,9 +3,11 @@
 import argparse
 from collections import defaultdict
 from dataclasses import asdict
+from html import escape
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 from tempfile import NamedTemporaryFile, TemporaryDirectory
@@ -15,12 +17,9 @@ from generate_explanations import DEFAULT_MODEL, DraftError, generate, markdown,
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "solutions"
-START = "<!-- CONTESTS:START -->"
-END = "<!-- CONTESTS:END -->"
-SUMMARY_START = "<!-- SUMMARY:START -->"
-SUMMARY_END = "<!-- SUMMARY:END -->"
-WRITEUP_START = "<!-- WRITEUP:START -->"
-WRITEUP_END = "<!-- WRITEUP:END -->"
+TOPICS = ROOT / "by-topic"
+MARKERS = {name: (f"<!-- {name}:START -->", f"<!-- {name}:END -->")
+           for name in ("BADGES", "PROBLEMS", "CONTESTS", "TOPICS")}
 
 
 def setting(name, config, default=""):
@@ -78,35 +77,54 @@ def migrate_problems():
         source.rename(destination)
 
 
+def rating_of(problem):
+    return problem.rating if problem.rating is not None else "Unrated"
+
+
+def contest_name(contest):
+    metadata = LIBRARY / str(contest) / "contest.json"
+    if metadata.is_file():
+        return json.loads(metadata.read_text(encoding="utf-8"))["name"]
+    return f"Contest {contest}"
+
+
+def slug(topic):
+    return re.sub(r"[^a-z0-9]+", "-", topic.casefold()).strip("-") or "untagged"
+
+
+def table_row(label, value):
+    return f"  <tr><td><b>{label}</b></td><td>{value}</td></tr>"
+
+
 def update_problem_readme(problem, folder):
     path = folder / "README.md"
-    if path.exists():
-        previous = path.read_text(encoding="utf-8")
-        before, start, tail = previous.partition(WRITEUP_START)
-        _, end, after = tail.partition(WRITEUP_END)
-        if not start or not end:
-            return
-        after = after.replace(
-            "[Back to the problem index](../../README.md#problem-index)",
-            "[Back to the contest](../README.md)",
-        )
+    tags = escape(", ".join(problem.tags)) or "—"
+    files = ["| File | Description |", "|------|-------------|"]
+    if (folder / "explanation.md").is_file():
+        files.append("| [`explanation.md`](explanation.md) | Approach & analysis |")
     else:
-        previous = ""
-        rating = problem.rating if problem.rating is not None else "Unrated"
-        tags = plain(", ".join(problem.tags)) or "—"
-        before = (
-            f"# {problem.id}. {plain(problem.title)}\n\n"
-            f"[Codeforces problem]({problem.url}) · [Accepted submission]({problem.submission_url})"
-            " · [C++ solution](sol.cpp)\n\n"
-            f"| Rating | Tags |\n| ---: | --- |\n| {rating} | {tags} |\n\n"
-            "## Explanation\n\n"
-        )
-        start, end = WRITEUP_START, WRITEUP_END
-        after = "\n\n[Back to the contest](../README.md)\n"
+        files.append("| `explanation.md` | Write-up pending |")
+    files.append("| [`sol.cpp`](sol.cpp) | Accepted C++ solution |")
 
-    status = "[Read the write-up](explanation.md)" if (folder / "explanation.md").is_file() else "Write-up pending."
-    updated = f"{before}{start}\n\n{status}\n\n{end}{after}"
-    if updated != previous:
+    lines = [
+        f"# {problem.id}. {plain(problem.title)}", "",
+        "<table>",
+        table_row("Platform", '<a href="https://codeforces.com">Codeforces</a>'),
+        table_row("Contest", f'<a href="{problem.contest_url}">{escape(contest_name(problem.contest))}</a>'),
+        table_row("Problem", f'<a href="{problem.url}">{problem.id}</a>'),
+        table_row("Rating", escape(str(rating_of(problem)))),
+        table_row("Tags", tags),
+        table_row("Submission", f'<a href="{problem.submission_url}">#{problem.submission}</a>'),
+        "</table>", "",
+        "---", "",
+        "## 📄 Files", "",
+        *files, "",
+        "---", "",
+        '<sub>Part of <a href="../../../README.md">Codeforces Solutions</a> — '
+        f'<a href="../README.md">{escape(contest_name(problem.contest))}</a></sub>',
+    ]
+    updated = "\n".join(lines) + "\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != updated:
         atomic_text(path, updated)
 
 
@@ -187,32 +205,56 @@ def update_topic_index(problems):
     for problem in problems:
         for tag in dict.fromkeys(problem.tags or ("Untagged",)):
             topics[tag].append(problem)
+    ordered = sorted(topics.items(), key=lambda item: (item[0] == "Untagged", item[0].casefold()))
 
-    lines = [
-        "# Problems by topic", "",
-        "[Contest index](../README.md#contest-index) · [Folder layout](README.md)", "",
-        "Topics use Codeforces tags. Problems can appear under more than one topic.", "",
+    TOPICS.mkdir(exist_ok=True)
+    index = [
+        "# Browse by Topic", "",
+        "Problems from [Codeforces Solutions](../README.md) grouped by Codeforces tag. "
+        "A problem can appear under more than one topic.", "",
+        "| Topic | Solved |", "| --- | ---: |",
     ]
-    for topic, entries in sorted(topics.items(), key=lambda item: (item[0] == "Untagged", item[0].casefold())):
-        lines.extend([f"## {plain(topic)}", "", "| Problem | Rating |", "| --- | ---: |"])
-        for problem in entries:
-            rating = problem.rating if problem.rating is not None else "Unrated"
-            lines.append(f"| [{problem.id}. {plain(problem.title)}]({problem.contest}/{problem.index}/README.md) | {rating} |")
-        lines.append("")
+    for topic, entries in ordered:
+        index.append(f"| [{plain(topic)}]({slug(topic)}/README.md) | {len(entries)} |")
     if not topics:
-        lines.extend(["Topics will appear after the first import.", ""])
+        index.append("| — | 0 |")
+    index.extend(["", "---", "", "<sub>Part of <a href=\"../README.md\">Codeforces Solutions</a></sub>"])
+    write_if_changed(TOPICS / "README.md", "\n".join(index) + "\n")
 
-    path = LIBRARY / "by-topic.md"
-    content = "\n".join(lines)
+    for topic, entries in ordered:
+        page = [
+            f"# {plain(topic)}", "",
+            f"Solved problems tagged `{escape(topic)}`, from [Codeforces Solutions](../../README.md).", "",
+            "| # | Problem | Rating | Tags |", "| --- | --- | ---: | --- |",
+        ]
+        for problem in entries:
+            tags = plain(", ".join(problem.tags)) or "—"
+            page.append(
+                f"| [{problem.id}](../../solutions/{problem.contest}/{problem.index}/README.md) "
+                f"| {plain(problem.title)} | {rating_of(problem)} | {tags} |"
+            )
+        page.extend(["", "---", "", "<sub>Part of <a href=\"../README.md\">Browse by Topic</a></sub>"])
+        folder = TOPICS / slug(topic)
+        folder.mkdir(exist_ok=True)
+        write_if_changed(folder / "README.md", "\n".join(page) + "\n")
+
+    legacy = LIBRARY / "by-topic.md"
+    if legacy.is_file():
+        legacy.unlink()
+    return ordered
+
+
+def write_if_changed(path, content):
     if not path.exists() or path.read_text(encoding="utf-8") != content:
         atomic_text(path, content)
 
 
-def replace_section(text, start, end, content):
+def replace_section(text, name, content):
+    start, end = MARKERS[name]
     before, first, tail = text.partition(start)
     _, last, after = tail.partition(end)
     if not first or not last:
-        raise ValueError("The root README is missing an index marker.")
+        raise ValueError(f"The root README is missing the {name} index marker.")
     return f"{before}{start}\n\n{content}\n\n{end}{after}"
 
 
@@ -236,34 +278,45 @@ def fetch_contest_titles(problems):
 
 def update_contest_readme(contest, problems):
     folder = LIBRARY / str(contest)
-    metadata = folder / "contest.json"
-    name = json.loads(metadata.read_text(encoding="utf-8"))["name"] if metadata.is_file() else f"Contest {contest}"
-    lines = [
-        f"# {plain(name)}", "",
-        f"[Codeforces contest]({problems[0].contest_url}) · [Back to the contest index](../../README.md#contest-index)",
-        "", "## Problems", "",
-        "| # | Problem | Rating | Topics | C++ | Write-up |",
-        "| --- | --- | ---: | --- | --- | --- |",
-    ]
+    name = contest_name(contest)
+    rows = []
     writeups = 0
     for problem in sorted(problems, key=lambda item: item.index):
-        folder_for_problem = problem_folder(problem)
-        update_problem_readme(problem, folder_for_problem)
-        has_writeup = (folder_for_problem / "explanation.md").is_file()
+        location = problem_folder(problem)
+        update_problem_readme(problem, location)
+        has_writeup = (location / "explanation.md").is_file()
         writeups += has_writeup
         index = problem.index
-        rating = problem.rating if problem.rating is not None else "Unrated"
         tags = plain(", ".join(problem.tags)) or "—"
         explanation = f"[Read]({index}/explanation.md)" if has_writeup else "Pending"
-        lines.append(
-            f"| {index} | [{plain(problem.title)}]({index}/README.md) | {rating} | "
+        rows.append(
+            f"| {index} | [{plain(problem.title)}]({index}/README.md) | {rating_of(problem)} | "
             f"{tags} | [Code]({index}/sol.cpp) | {explanation} |"
         )
-    readme = folder / "README.md"
-    content = "\n".join(lines) + "\n"
-    if not readme.exists() or readme.read_text(encoding="utf-8") != content:
-        atomic_text(readme, content)
+    lines = [
+        f"# {plain(name)}", "",
+        "<table>",
+        table_row("Platform", '<a href="https://codeforces.com">Codeforces</a>'),
+        table_row("Contest", f'<a href="{problems[0].contest_url}">#{contest}</a>'),
+        table_row("Solved", str(len(problems))),
+        table_row("Write-ups", str(writeups)),
+        "</table>", "",
+        "---", "",
+        "## 🧩 Problems", "",
+        "| # | Problem | Rating | Topics | C++ | Write-up |",
+        "| --- | --- | ---: | --- | --- | --- |",
+        *rows, "",
+        "---", "",
+        '<sub>Part of <a href="../../README.md">Codeforces Solutions</a> — '
+        '<a href="../../README.md#-browse-by-contest">back to the contest index</a></sub>',
+    ]
+    write_if_changed(folder / "README.md", "\n".join(lines) + "\n")
     return name, writeups
+
+
+def badge(label, value, color):
+    escaped = label.replace("-", "--").replace(" ", "%20")
+    return f"![{label}](https://img.shields.io/badge/{escaped}-{value}-{color})"
 
 
 def update_readme(problems):
@@ -272,21 +325,43 @@ def update_readme(problems):
     for problem in problems:
         grouped[problem.contest].append(problem)
 
-    readme = ROOT / "README.md"
-    previous = readme.read_text(encoding="utf-8")
-    table = ["| Contest | Round | Solved | Write-ups |", "| ---: | --- | ---: | ---: |"]
+    contest_rows = ["| Contest | Round | Solved | Write-ups |", "| ---: | --- | ---: | ---: |"]
     writeups = 0
     for contest, entries in sorted(grouped.items(), reverse=True):
         name, total = update_contest_readme(contest, entries)
         writeups += total
-        table.append(f"| {contest} | [{plain(name)}](solutions/{contest}/README.md) | {len(entries)} | {total} |")
-    summary = f"**Contests:** {len(grouped)} · **Problems solved:** {len(problems)} · **Write-ups:** {writeups}"
-    index = "\n".join(table) if grouped else "No contests imported yet."
-    updated = replace_section(previous, SUMMARY_START, SUMMARY_END, summary)
-    updated = replace_section(updated, START, END, index)
-    if updated != previous:
-        atomic_text(readme, updated)
-    update_topic_index(problems)
+        contest_rows.append(f"| {contest} | [{plain(name)}](solutions/{contest}/README.md) | {len(entries)} | {total} |")
+
+    problem_rows = ["| # | Problem | Rating | Topics |", "| --- | --- | ---: | --- |"]
+    for problem in problems:
+        tags = plain(", ".join(problem.tags)) or "—"
+        problem_rows.append(
+            f"| [{problem.id}](solutions/{problem.contest}/{problem.index}/README.md) "
+            f"| {plain(problem.title)} | {rating_of(problem)} | {tags} |"
+        )
+
+    topics = update_topic_index(problems)
+    topic_rows = ["| Topic | Solved |", "| --- | ---: |"]
+    topic_rows += [f"| [{plain(topic)}](by-topic/{slug(topic)}/README.md) | {len(entries)} |" for topic, entries in topics]
+
+    sections = {
+        "BADGES": "\n".join([
+            badge("problems solved", len(problems), "brightgreen"),
+            badge("contests", len(grouped), "orange"),
+            badge("write-ups", writeups, "purple"),
+            badge("language", "C%2B%2B", "blue"),
+            badge("platform", "Codeforces", "1f8acb"),
+        ]),
+        "PROBLEMS": "\n".join(problem_rows) if problems else "No problems imported yet.",
+        "CONTESTS": "\n".join(contest_rows) if grouped else "No contests imported yet.",
+        "TOPICS": "\n".join(topic_rows) if topics else "Topics will appear after the first import.",
+    }
+    readme = ROOT / "README.md"
+    previous = readme.read_text(encoding="utf-8")
+    updated = previous
+    for name, content in sections.items():
+        updated = replace_section(updated, name, content)
+    write_if_changed(readme, updated)
 
 
 def arguments():

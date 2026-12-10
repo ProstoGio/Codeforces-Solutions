@@ -1,34 +1,57 @@
 <div align="center">
 
-# Codeforces Solutions
+# 🏁 Codeforces Solutions
 
-**My accepted C++ solutions to [Codeforces](https://codeforces.com/) problems**
+**Clean, well-explained C++ solutions to [Codeforces](https://codeforces.com) problems**
 
-<!-- SUMMARY:START -->
+<!-- BADGES:START -->
 
-**Contests:** 5 · **Problems solved:** 5 · **Write-ups:** 5
+![problems solved](https://img.shields.io/badge/problems%20solved-5-brightgreen)
+![contests](https://img.shields.io/badge/contests-5-orange)
+![write-ups](https://img.shields.io/badge/write--ups-5-purple)
+![language](https://img.shields.io/badge/language-C%2B%2B-blue)
+![platform](https://img.shields.io/badge/platform-Codeforces-1f8acb)
 
-<!-- SUMMARY:END -->
-
-[Contest index](#contest-index) · [Browse by topic](solutions/by-topic.md) · [How it updates](#updating-the-archive)
+<!-- BADGES:END -->
 
 </div>
 
 ---
 
-## About
+## 📖 About
 
-This is my Codeforces practice archive. Open a contest to see the problems I’ve solved in that round. Each problem page has:
+This repository is my archive of accepted C++ solutions to **[Codeforces](https://codeforces.com)** problems, organized by contest.
 
-- A link to the original statement and accepted submission.
-- The accepted C++ source in `sol.cpp`.
-- An English write-up with the technique, reasoning, and complexity once drafted.
+Each problem includes:
+- ✅ **Accepted C++ source** (`sol.cpp`)
+- 📝 **Write-up** with the technique, approach, complexity, and key insights (`explanation.md`)
+- 🔗 **Links** to the original statement and the accepted submission
+
+> Looking for Codeforces solutions in C++? You're in the right place.
 
 ---
 
-## Contest Index
+## 📋 Problem Index
 
-Open a round to browse its problems by problem letter. The solved and write-up counts reflect this archive.
+Every solved problem, sorted from easiest to hardest by Codeforces rating.
+
+<!-- PROBLEMS:START -->
+
+| # | Problem | Rating | Topics |
+| --- | --- | ---: | --- |
+| [902B](solutions/902/B/README.md) | Coloring a Tree | 1200 | dfs and similar, dsu, greedy |
+| [1433D](solutions/1433/D/README.md) | Districts Connection | 1200 | constructive algorithms, dfs and similar |
+| [862B](solutions/862/B/README.md) | Mahmoud and Ehab and the bipartiteness | 1300 | dfs and similar, graphs, trees |
+| [893C](solutions/893/C/README.md) | Rumor | 1300 | dfs and similar, graphs, greedy |
+| [1676G](solutions/1676/G/README.md) | White\-Black Balanced Subtrees | 1300 | dfs and similar, dp, graphs, trees |
+
+<!-- PROBLEMS:END -->
+
+---
+
+## 🏁 Browse by Contest
+
+Open a round to see its problems by letter.
 
 <!-- CONTESTS:START -->
 
@@ -44,7 +67,53 @@ Open a round to browse its problems by problem letter. The solved and write-up c
 
 ---
 
-## Updating the archive
+## 🔍 Browse by Topic
+
+Topics use official Codeforces tags, and a problem can appear under more than one.
+
+<!-- TOPICS:START -->
+
+| Topic | Solved |
+| --- | ---: |
+| [constructive algorithms](by-topic/constructive-algorithms/README.md) | 1 |
+| [dfs and similar](by-topic/dfs-and-similar/README.md) | 5 |
+| [dp](by-topic/dp/README.md) | 1 |
+| [dsu](by-topic/dsu/README.md) | 1 |
+| [graphs](by-topic/graphs/README.md) | 3 |
+| [greedy](by-topic/greedy/README.md) | 2 |
+| [trees](by-topic/trees/README.md) | 2 |
+
+<!-- TOPICS:END -->
+
+---
+
+## 📂 Repository Structure
+
+```
+codeforces-solutions/
+├── solutions/
+│   └── <contest-id>/
+│       ├── README.md           ← contest overview: problems, ratings, topics
+│       ├── contest.json        ← contest name
+│       └── <letter>/
+│           ├── README.md       ← summary: rating, tags, links
+│           ├── sol.cpp         ← accepted C++ solution
+│           ├── explanation.md  ← technique, approach, complexity, insights
+│           └── problem.json    ← Codeforces metadata used for the indexes
+├── by-topic/
+│   ├── README.md               ← index of all topics
+│   └── <tag>/
+│       └── README.md           ← problems with that tag
+├── scripts/                    ← sync tooling
+└── README.md                   ← you are here
+```
+
+---
+
+<details>
+<summary><b>⚙️ Updating the archive</b></summary>
+
+<br>
 
 The importer uses Python 3.10 or newer and the standard library. Add your handle, Codeforces API key and secret, and Gemini key to the local `.env` file. If you cloned the repo and need the file, copy `.env.example` to `.env`. Git ignores `.env`. Environment variables can supply the same settings.
 
@@ -72,3 +141,13 @@ The script saves the newest available accepted C++ submission for each new probl
 Edit [EXPLANATION_GUIDE.md](EXPLANATION_GUIDE.md) to adjust Gemini’s writing instructions. The guide adapts the English style from the AiaSoft Solutions guide and supports optional common mistakes and sample walkthroughs. Gemini names the technique used in each solution. The topic index comes from official Codeforces tags. Changes to the guide apply to future drafts.
 
 Gemini receives the guide, the C++ solution, public problem metadata, and the problem statement excerpt when available. The write-ups are marked as AI-assisted drafts so you can review them before publishing. The importer writes to this local checkout.
+
+</details>
+
+---
+
+<div align="center">
+
+*Solutions by [ProstoGio](https://github.com/ProstoGio) — competitive programming, C++, Codeforces*
+
+</div>

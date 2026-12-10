@@ -1,17 +1,23 @@
 # 902B. Coloring a Tree
 
-[Codeforces problem](https://codeforces.com/contest/902/problem/B) · [Accepted submission](https://codeforces.com/contest/902/submission/400953206) · [C++ solution](sol.cpp)
+<table>
+  <tr><td><b>Platform</b></td><td><a href="https://codeforces.com">Codeforces</a></td></tr>
+  <tr><td><b>Contest</b></td><td><a href="https://codeforces.com/contest/902">Codeforces Round 453 (Div. 2)</a></td></tr>
+  <tr><td><b>Problem</b></td><td><a href="https://codeforces.com/contest/902/problem/B">902B</a></td></tr>
+  <tr><td><b>Rating</b></td><td>1200</td></tr>
+  <tr><td><b>Tags</b></td><td>dfs and similar, dsu, greedy</td></tr>
+  <tr><td><b>Submission</b></td><td><a href="https://codeforces.com/contest/902/submission/400953206">#400953206</a></td></tr>
+</table>
 
-| Rating | Tags |
-| ---: | --- |
-| 1200 | dfs and similar, dsu, greedy |
+---
 
-## Explanation
+## 📄 Files
 
-<!-- WRITEUP:START -->
+| File | Description |
+|------|-------------|
+| [`explanation.md`](explanation.md) | Approach & analysis |
+| [`sol.cpp`](sol.cpp) | Accepted C++ solution |
 
-[Read the write-up](explanation.md)
+---
 
-<!-- WRITEUP:END -->
-
-[Back to the contest](../README.md)
+<sub>Part of <a href="../../../README.md">Codeforces Solutions</a> — <a href="../README.md">Codeforces Round 453 (Div. 2)</a></sub>
