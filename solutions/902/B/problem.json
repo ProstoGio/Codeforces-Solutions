@@ -1,0 +1,13 @@
+{
+  "contest": 902,
+  "index": "B",
+  "title": "Coloring a Tree",
+  "rating": 1200,
+  "tags": [
+    "dfs and similar",
+    "dsu",
+    "greedy"
+  ],
+  "submission": 400953206,
+  "submitted_in": 902
+}

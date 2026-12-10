@@ -1,0 +1,14 @@
+{
+  "contest": 1676,
+  "index": "G",
+  "title": "White-Black Balanced Subtrees",
+  "rating": 1300,
+  "tags": [
+    "dfs and similar",
+    "dp",
+    "graphs",
+    "trees"
+  ],
+  "submission": 401207926,
+  "submitted_in": 1676
+}
