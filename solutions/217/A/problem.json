@@ -1,0 +1,14 @@
+{
+  "contest": 217,
+  "index": "A",
+  "title": "Ice Skating",
+  "rating": 1200,
+  "tags": [
+    "brute force",
+    "dfs and similar",
+    "dsu",
+    "graphs"
+  ],
+  "submission": 399274253,
+  "submitted_in": 217
+}

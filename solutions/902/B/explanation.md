@@ -2,8 +2,6 @@
 
 [Problem](https://codeforces.com/contest/902/problem/B) · [Accepted submission](https://codeforces.com/contest/902/submission/400953206) · [C++ source](sol.cpp)
 
-*AI-assisted write-up. Review the reasoning and complexity against the code.*
-
 **Technique** · Depth\-first search greedy traversal
 
 ## Approach

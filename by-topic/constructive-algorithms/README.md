@@ -4,7 +4,10 @@ Solved problems tagged `constructive algorithms`, from [Codeforces Solutions](..
 
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
+| [2156A](../../solutions/2156/A/README.md) | Pizza Time | 800 | brute force, constructive algorithms, greedy |
+| [2167C](../../solutions/2167/C/README.md) | Isamatdin and His Magic Wand\! | 800 | constructive algorithms, greedy, implementation, sortings |
 | [1433D](../../solutions/1433/D/README.md) | Districts Connection | 1200 | constructive algorithms, dfs and similar |
+| [2290C](../../solutions/2290/C/README.md) | Books on a Shelf | Unrated | constructive algorithms, greedy, sortings |
 
 ---
 

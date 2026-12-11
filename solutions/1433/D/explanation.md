@@ -2,8 +2,6 @@
 
 [Problem](https://codeforces.com/contest/1433/problem/D) · [Accepted submission](https://codeforces.com/contest/1433/submission/401105712) · [C++ source](sol.cpp)
 
-*AI-assisted write-up. Review the reasoning and complexity against the code.*
-
 **Technique** · Constructive graph traversal with DFS
 
 ## Approach

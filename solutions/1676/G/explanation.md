@@ -2,8 +2,6 @@
 
 [Problem](https://codeforces.com/contest/1676/problem/G) · [Accepted submission](https://codeforces.com/contest/1676/submission/401207926) · [C++ source](sol.cpp)
 
-*AI-assisted write-up. Review the reasoning and complexity against the code.*
-
 **Technique** · Depth\-first search on a tree with dynamic programming
 
 ## Approach

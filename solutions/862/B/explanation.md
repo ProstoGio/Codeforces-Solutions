@@ -2,8 +2,6 @@
 
 [Problem](https://codeforces.com/contest/862/problem/B) · [Accepted submission](https://codeforces.com/contest/862/submission/401456147) · [C++ source](sol.cpp)
 
-*AI-assisted write-up. Review the reasoning and complexity against the code.*
-
 **Technique** · Depth\-first search for tree bipartitioning
 
 ## Approach

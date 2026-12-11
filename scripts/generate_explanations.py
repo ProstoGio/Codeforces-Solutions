@@ -408,7 +408,7 @@ def markdown(problem, draft):
     lines = [
         f"# {problem.id}. {plain(problem.title)}", "",
         f"[Problem]({problem.url}) · [Accepted submission]({problem.submission_url}) · [C++ source](sol.cpp)",
-        "", "*AI-assisted write-up. Review the reasoning and complexity against the code.*", "",
+        "",
         f"**Technique** · {plain(draft['technique'])}", "",
         "## Approach", "", plain(draft["approach"]), "",
     ]

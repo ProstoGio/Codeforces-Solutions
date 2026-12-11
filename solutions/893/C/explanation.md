@@ -2,8 +2,6 @@
 
 [Problem](https://codeforces.com/contest/893/problem/C) · [Accepted submission](https://codeforces.com/contest/893/submission/401108219) · [C++ source](sol.cpp)
 
-*AI-assisted write-up. Review the reasoning and complexity against the code.*
-
 **Technique** · Depth\-first search on connected components
 
 ## Approach

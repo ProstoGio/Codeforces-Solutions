@@ -1,0 +1,23 @@
+# 2167B. Your Name
+
+<table>
+  <tr><td><b>Platform</b></td><td><a href="https://codeforces.com">Codeforces</a></td></tr>
+  <tr><td><b>Contest</b></td><td><a href="https://codeforces.com/contest/2167">Codeforces Round 1062 (Div. 4)</a></td></tr>
+  <tr><td><b>Problem</b></td><td><a href="https://codeforces.com/contest/2167/problem/B">2167B</a></td></tr>
+  <tr><td><b>Rating</b></td><td>800</td></tr>
+  <tr><td><b>Tags</b></td><td>sortings, strings</td></tr>
+  <tr><td><b>Submission</b></td><td><a href="https://codeforces.com/contest/2167/submission/346655216">#346655216</a></td></tr>
+</table>
+
+---
+
+## 📄 Files
+
+| File | Description |
+|------|-------------|
+| `explanation.md` | Write-up pending |
+| [`sol.cpp`](sol.cpp) | Accepted C++ solution |
+
+---
+
+<sub>Part of <a href="../../../README.md">Codeforces Solutions</a> — <a href="../README.md">Codeforces Round 1062 (Div. 4)</a></sub>

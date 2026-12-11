@@ -1,0 +1,15 @@
+{
+  "contest": 755,
+  "index": "C",
+  "title": "PolandBall and Forest",
+  "rating": 1300,
+  "tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "interactive",
+    "trees"
+  ],
+  "submission": 399227376,
+  "submitted_in": 755
+}

@@ -1,0 +1,15 @@
+{
+  "contest": 939,
+  "index": "D",
+  "title": "Love Rescue",
+  "rating": 1600,
+  "tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "strings"
+  ],
+  "submission": 399373902,
+  "submitted_in": 939
+}
