@@ -4,7 +4,7 @@
   <tr><td><b>Platform</b></td><td><a href="https://codeforces.com">Codeforces</a></td></tr>
   <tr><td><b>Contest</b></td><td><a href="https://codeforces.com/contest/2290">#2290</a></td></tr>
   <tr><td><b>Solved</b></td><td>3</td></tr>
-  <tr><td><b>Write-ups</b></td><td>2</td></tr>
+  <tr><td><b>Write-ups</b></td><td>3</td></tr>
 </table>
 
 ---
@@ -13,7 +13,7 @@
 
 | # | Problem | Rating | Topics | C++ | Write-up |
 | --- | --- | ---: | --- | --- | --- |
-| A | [Three Piles](A/README.md) | Unrated | implementation, math | [Code](A/sol.cpp) | Pending |
+| A | [Three Piles](A/README.md) | Unrated | implementation, math | [Code](A/sol.cpp) | [Read](A/explanation.md) |
 | B | [Stubborn Pen](B/README.md) | Unrated | implementation, strings | [Code](B/sol.cpp) | [Read](B/explanation.md) |
 | C | [Books on a Shelf](C/README.md) | Unrated | constructive algorithms, greedy, sortings | [Code](C/sol.cpp) | [Read](C/explanation.md) |
 

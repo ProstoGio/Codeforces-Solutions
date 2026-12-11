@@ -4,7 +4,7 @@
   <tr><td><b>Platform</b></td><td><a href="https://codeforces.com">Codeforces</a></td></tr>
   <tr><td><b>Contest</b></td><td><a href="https://codeforces.com/gym/105679">#105679</a></td></tr>
   <tr><td><b>Solved</b></td><td>2</td></tr>
-  <tr><td><b>Write-ups</b></td><td>0</td></tr>
+  <tr><td><b>Write-ups</b></td><td>2</td></tr>
 </table>
 
 ---
@@ -13,8 +13,8 @@
 
 | # | Problem | Rating | Topics | C++ | Write-up |
 | --- | --- | ---: | --- | --- | --- |
-| B | [Ping Pong Pinball](B/README.md) | Unrated | — | [Code](B/sol.cpp) | Pending |
-| E | [A Symphony of Lights](E/README.md) | Unrated | — | [Code](E/sol.cpp) | Pending |
+| B | [Ping Pong Pinball](B/README.md) | Unrated | — | [Code](B/sol.cpp) | [Read](B/explanation.md) |
+| E | [A Symphony of Lights](E/README.md) | Unrated | — | [Code](E/sol.cpp) | [Read](E/explanation.md) |
 
 ---
 

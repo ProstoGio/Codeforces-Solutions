@@ -15,7 +15,7 @@
 
 | File | Description |
 |------|-------------|
-| `explanation.md` | Write-up pending |
+| [`explanation.md`](explanation.md) | Approach & analysis |
 | [`sol.cpp`](sol.cpp) | Accepted C++ solution |
 
 ---
