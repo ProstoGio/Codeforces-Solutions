@@ -4,6 +4,12 @@ Solved problems tagged `greedy`, from [Codeforces Solutions](../../README.md).
 
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
+| [939D](../../solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
+| [760B](../../solutions/760/B/README.md) | Frodo and pillows | 1500 | binary search, greedy |
+| [445B](../../solutions/445/B/README.md) | DZY Loves Chemistry | 1400 | dfs and similar, dsu, greedy |
+| [893C](../../solutions/893/C/README.md) | Rumor | 1300 | dfs and similar, graphs, greedy |
+| [902B](../../solutions/902/B/README.md) | Coloring a Tree | 1200 | dfs and similar, dsu, greedy |
+| [2236C](../../solutions/2236/C/README.md) | Omsk Programmers | 1000 | brute force, greedy, math |
 | [381A](../../solutions/381/A/README.md) | Sereja and Dima | 800 | greedy, implementation, two pointers |
 | [1843A](../../solutions/1843/A/README.md) | Sasha and Array Coloring | 800 | greedy, sortings, two pointers |
 | [1933A](../../solutions/1933/A/README.md) | Turtle Puzzle: Rearrange and Negate | 800 | greedy, math, sortings |
@@ -16,12 +22,6 @@ Solved problems tagged `greedy`, from [Codeforces Solutions](../../README.md).
 | [2227B](../../solutions/2227/B/README.md) | Party Monster | 800 | greedy |
 | [2236A](../../solutions/2236/A/README.md) | Games on the Train | 800 | greedy, math |
 | [2236B](../../solutions/2236/B/README.md) | Tatar TV Show | 800 | greedy, math, strings |
-| [2236C](../../solutions/2236/C/README.md) | Omsk Programmers | 1000 | brute force, greedy, math |
-| [902B](../../solutions/902/B/README.md) | Coloring a Tree | 1200 | dfs and similar, dsu, greedy |
-| [893C](../../solutions/893/C/README.md) | Rumor | 1300 | dfs and similar, graphs, greedy |
-| [445B](../../solutions/445/B/README.md) | DZY Loves Chemistry | 1400 | dfs and similar, dsu, greedy |
-| [760B](../../solutions/760/B/README.md) | Frodo and pillows | 1500 | binary search, greedy |
-| [939D](../../solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
 | [2290C](../../solutions/2290/C/README.md) | Books on a Shelf | Unrated | constructive algorithms, greedy, sortings |
 
 ---

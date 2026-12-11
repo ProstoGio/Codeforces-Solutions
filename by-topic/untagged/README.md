@@ -4,15 +4,15 @@ Solved problems tagged `Untagged`, from [Codeforces Solutions](../../README.md).
 
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
+| [617112E](../../solutions/617112/E/README.md) | King's Path | 1800 | — |
+| [617112D](../../solutions/617112/D/README.md) | Ping\-Pong (Easy Version) | 1500 | — |
+| [617112C](../../solutions/617112/C/README.md) | Polygon | 1300 | — |
+| [647134D](../../solutions/647134/D/README.md) | Food Buying | 900 | — |
 | [617112A](../../solutions/617112/A/README.md) | Computer Game | 800 | — |
 | [617112B](../../solutions/617112/B/README.md) | Honest Coach | 800 | — |
 | [647134A](../../solutions/647134/A/README.md) | Crossmarket | 800 | — |
 | [647134B](../../solutions/647134/B/README.md) | Add Odd or Subtract Even | 800 | — |
 | [647134C](../../solutions/647134/C/README.md) | Array with Odd Sum | 800 | — |
-| [647134D](../../solutions/647134/D/README.md) | Food Buying | 900 | — |
-| [617112C](../../solutions/617112/C/README.md) | Polygon | 1300 | — |
-| [617112D](../../solutions/617112/D/README.md) | Ping\-Pong (Easy Version) | 1500 | — |
-| [617112E](../../solutions/617112/E/README.md) | King's Path | 1800 | — |
 | [105679B](../../solutions/105679/B/README.md) | Ping Pong Pinball | Unrated | — |
 | [105679E](../../solutions/105679/E/README.md) | A Symphony of Lights | Unrated | — |
 | [105719A](../../solutions/105719/A/README.md) | OGD | Unrated | — |

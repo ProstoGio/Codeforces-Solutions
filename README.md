@@ -39,6 +39,40 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 
 | # | Problem | Rating | Topics |
 | --- | --- | ---: | --- |
+| [20C](solutions/20/C/README.md) | Dijkstra? | 1900 | graphs, shortest paths |
+| [25D](solutions/25/D/README.md) | Roads not only in Berland | 1900 | dsu, graphs, trees |
+| [617112E](solutions/617112/E/README.md) | King's Path | 1800 | — |
+| [722C](solutions/722/C/README.md) | Destroying Array | 1600 | data structures, dsu |
+| [939D](solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
+| [760B](solutions/760/B/README.md) | Frodo and pillows | 1500 | binary search, greedy |
+| [1263D](solutions/1263/D/README.md) | Secret Passwords | 1500 | dfs and similar, dsu, graphs |
+| [617112D](solutions/617112/D/README.md) | Ping\-Pong (Easy Version) | 1500 | — |
+| [277A](solutions/277/A/README.md) | Learning Languages | 1400 | dfs and similar, dsu |
+| [445B](solutions/445/B/README.md) | DZY Loves Chemistry | 1400 | dfs and similar, dsu, greedy |
+| [1167C](solutions/1167/C/README.md) | News Distribution | 1400 | dfs and similar, dsu, graphs |
+| [1195C](solutions/1195/C/README.md) | Basketball Exercise | 1400 | dp |
+| [755C](solutions/755/C/README.md) | PolandBall and Forest | 1300 | dfs and similar, dsu, graphs, interactive, trees |
+| [862B](solutions/862/B/README.md) | Mahmoud and Ehab and the bipartiteness | 1300 | dfs and similar, graphs, trees |
+| [893C](solutions/893/C/README.md) | Rumor | 1300 | dfs and similar, graphs, greedy |
+| [1676G](solutions/1676/G/README.md) | White\-Black Balanced Subtrees | 1300 | dfs and similar, dp, graphs, trees |
+| [617112C](solutions/617112/C/README.md) | Polygon | 1300 | — |
+| [217A](solutions/217/A/README.md) | Ice Skating | 1200 | brute force, dfs and similar, dsu, graphs |
+| [292B](solutions/292/B/README.md) | Network Topology | 1200 | graphs, implementation |
+| [327A](solutions/327/A/README.md) | Flipping Game | 1200 | brute force, dp, implementation |
+| [522A](solutions/522/A/README.md) | Reposts | 1200 | \*special, dfs and similar, dp, graphs, trees |
+| [902B](solutions/902/B/README.md) | Coloring a Tree | 1200 | dfs and similar, dsu, greedy |
+| [1433D](solutions/1433/D/README.md) | Districts Connection | 1200 | constructive algorithms, dfs and similar |
+| [363B](solutions/363/B/README.md) | Fence | 1100 | brute force, dp |
+| [706B](solutions/706/B/README.md) | Interesting drink | 1100 | binary search, dp, implementation |
+| [1594B](solutions/1594/B/README.md) | Special Numbers | 1100 | bitmasks, math |
+| [500A](solutions/500/A/README.md) | New Year Transportation | 1000 | dfs and similar, graphs, implementation |
+| [579A](solutions/579/A/README.md) | Raising Bacteria | 1000 | bitmasks |
+| [1020B](solutions/1020/B/README.md) | Badge | 1000 | brute force, dfs and similar, graphs |
+| [1033A](solutions/1033/A/README.md) | King Escape | 1000 | dfs and similar, graphs, implementation |
+| [2236C](solutions/2236/C/README.md) | Omsk Programmers | 1000 | brute force, greedy, math |
+| [115A](solutions/115/A/README.md) | Party | 900 | dfs and similar, graphs, trees |
+| [1057A](solutions/1057/A/README.md) | Bmail Computer Network | 900 | \*special, dfs and similar, trees |
+| [647134D](solutions/647134/D/README.md) | Food Buying | 900 | — |
 | [4A](solutions/4/A/README.md) | Watermelon | 800 | brute force, math |
 | [59A](solutions/59/A/README.md) | Word | 800 | implementation, strings |
 | [71A](solutions/71/A/README.md) | Way Too Long Words | 800 | strings |
@@ -55,6 +89,12 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 | [1843A](solutions/1843/A/README.md) | Sasha and Array Coloring | 800 | greedy, sortings, two pointers |
 | [1843C](solutions/1843/C/README.md) | Sum in Binary Tree | 800 | bitmasks, combinatorics, math, trees |
 | [1850A](solutions/1850/A/README.md) | To My Critics | 800 | implementation, sortings |
+
+<details>
+<summary><b>Show 47 more problems</b></summary>
+
+| # | Problem | Rating | Topics |
+| --- | --- | ---: | --- |
 | [1933A](solutions/1933/A/README.md) | Turtle Puzzle: Rearrange and Negate | 800 | greedy, math, sortings |
 | [1933B](solutions/1933/B/README.md) | Turtle Math: Fast Three Task | 800 | implementation, math, number theory |
 | [1950A](solutions/1950/A/README.md) | Stair, Peak, or Neither? | 800 | implementation |
@@ -78,40 +118,6 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 | [647134A](solutions/647134/A/README.md) | Crossmarket | 800 | — |
 | [647134B](solutions/647134/B/README.md) | Add Odd or Subtract Even | 800 | — |
 | [647134C](solutions/647134/C/README.md) | Array with Odd Sum | 800 | — |
-| [115A](solutions/115/A/README.md) | Party | 900 | dfs and similar, graphs, trees |
-| [1057A](solutions/1057/A/README.md) | Bmail Computer Network | 900 | \*special, dfs and similar, trees |
-| [647134D](solutions/647134/D/README.md) | Food Buying | 900 | — |
-| [500A](solutions/500/A/README.md) | New Year Transportation | 1000 | dfs and similar, graphs, implementation |
-| [579A](solutions/579/A/README.md) | Raising Bacteria | 1000 | bitmasks |
-| [1020B](solutions/1020/B/README.md) | Badge | 1000 | brute force, dfs and similar, graphs |
-| [1033A](solutions/1033/A/README.md) | King Escape | 1000 | dfs and similar, graphs, implementation |
-| [2236C](solutions/2236/C/README.md) | Omsk Programmers | 1000 | brute force, greedy, math |
-| [363B](solutions/363/B/README.md) | Fence | 1100 | brute force, dp |
-| [706B](solutions/706/B/README.md) | Interesting drink | 1100 | binary search, dp, implementation |
-| [1594B](solutions/1594/B/README.md) | Special Numbers | 1100 | bitmasks, math |
-| [217A](solutions/217/A/README.md) | Ice Skating | 1200 | brute force, dfs and similar, dsu, graphs |
-| [292B](solutions/292/B/README.md) | Network Topology | 1200 | graphs, implementation |
-| [327A](solutions/327/A/README.md) | Flipping Game | 1200 | brute force, dp, implementation |
-| [522A](solutions/522/A/README.md) | Reposts | 1200 | \*special, dfs and similar, dp, graphs, trees |
-| [902B](solutions/902/B/README.md) | Coloring a Tree | 1200 | dfs and similar, dsu, greedy |
-| [1433D](solutions/1433/D/README.md) | Districts Connection | 1200 | constructive algorithms, dfs and similar |
-| [755C](solutions/755/C/README.md) | PolandBall and Forest | 1300 | dfs and similar, dsu, graphs, interactive, trees |
-| [862B](solutions/862/B/README.md) | Mahmoud and Ehab and the bipartiteness | 1300 | dfs and similar, graphs, trees |
-| [893C](solutions/893/C/README.md) | Rumor | 1300 | dfs and similar, graphs, greedy |
-| [1676G](solutions/1676/G/README.md) | White\-Black Balanced Subtrees | 1300 | dfs and similar, dp, graphs, trees |
-| [617112C](solutions/617112/C/README.md) | Polygon | 1300 | — |
-| [277A](solutions/277/A/README.md) | Learning Languages | 1400 | dfs and similar, dsu |
-| [445B](solutions/445/B/README.md) | DZY Loves Chemistry | 1400 | dfs and similar, dsu, greedy |
-| [1167C](solutions/1167/C/README.md) | News Distribution | 1400 | dfs and similar, dsu, graphs |
-| [1195C](solutions/1195/C/README.md) | Basketball Exercise | 1400 | dp |
-| [760B](solutions/760/B/README.md) | Frodo and pillows | 1500 | binary search, greedy |
-| [1263D](solutions/1263/D/README.md) | Secret Passwords | 1500 | dfs and similar, dsu, graphs |
-| [617112D](solutions/617112/D/README.md) | Ping\-Pong (Easy Version) | 1500 | — |
-| [722C](solutions/722/C/README.md) | Destroying Array | 1600 | data structures, dsu |
-| [939D](solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
-| [617112E](solutions/617112/E/README.md) | King's Path | 1800 | — |
-| [20C](solutions/20/C/README.md) | Dijkstra? | 1900 | graphs, shortest paths |
-| [25D](solutions/25/D/README.md) | Roads not only in Berland | 1900 | dsu, graphs, trees |
 | [2095A](solutions/2095/A/README.md) | Piecing It Together | Unrated | \*special, string suffix structures |
 | [2214A](solutions/2214/A/README.md) | Odd One Out | Unrated | \*special, graph matchings, implementation |
 | [2214B](solutions/2214/B/README.md) | Are You Smiling? | Unrated | \*special, strings |
@@ -136,6 +142,8 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 | [672273C](solutions/672273/C/README.md) | ახალი კომპიუტერები | Unrated | — |
 | [678789D](solutions/678789/D/README.md) | დიდი რიცხვები | Unrated | — |
 | [678789E](solutions/678789/E/README.md) | ეშმაკური იდეა | Unrated | — |
+
+</details>
 
 <!-- PROBLEMS:END -->
 
@@ -174,6 +182,12 @@ Open a round to see its problems by letter.
 | 1933 | [Codeforces Round 929 (Div. 3)](solutions/1933/README.md) | 2 | 2 |
 | 1850 | [Codeforces Round 886 (Div. 4)](solutions/1850/README.md) | 1 | 1 |
 | 1843 | [Codeforces Round 881 (Div. 3)](solutions/1843/README.md) | 2 | 2 |
+
+<details>
+<summary><b>Show 42 more contests</b></summary>
+
+| Contest | Round | Solved | Write-ups |
+| ---: | --- | ---: | ---: |
 | 1676 | [Codeforces Round 790 (Div. 4)](solutions/1676/README.md) | 1 | 1 |
 | 1594 | [Codeforces Round 747 (Div. 2)](solutions/1594/README.md) | 1 | 1 |
 | 1520 | [Codeforces Round 719 (Div. 3)](solutions/1520/README.md) | 1 | 1 |
@@ -216,6 +230,8 @@ Open a round to see its problems by letter.
 | 25 | [Codeforces Beta Round 25 (Div. 2 Only)](solutions/25/README.md) | 1 | 1 |
 | 20 | [Codeforces Alpha Round 20 (Codeforces format)](solutions/20/README.md) | 1 | 1 |
 | 4 | [Codeforces Beta Round 4 (Div. 2 Only)](solutions/4/README.md) | 1 | 1 |
+
+</details>
 
 <!-- CONTESTS:END -->
 

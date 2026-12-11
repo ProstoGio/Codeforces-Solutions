@@ -4,8 +4,8 @@ Solved problems tagged `*special`, from [Codeforces Solutions](../../README.md).
 
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
-| [1057A](../../solutions/1057/A/README.md) | Bmail Computer Network | 900 | \*special, dfs and similar, trees |
 | [522A](../../solutions/522/A/README.md) | Reposts | 1200 | \*special, dfs and similar, dp, graphs, trees |
+| [1057A](../../solutions/1057/A/README.md) | Bmail Computer Network | 900 | \*special, dfs and similar, trees |
 | [2095A](../../solutions/2095/A/README.md) | Piecing It Together | Unrated | \*special, string suffix structures |
 | [2214A](../../solutions/2214/A/README.md) | Odd One Out | Unrated | \*special, graph matchings, implementation |
 | [2214B](../../solutions/2214/B/README.md) | Are You Smiling? | Unrated | \*special, strings |

@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "solutions"
 TOPICS = ROOT / "by-topic"
 PAUSE_SECONDS = 6
+PROBLEMS_SHOWN = 50   # problem-index rows visible before the "show more" arrow
+CONTESTS_SHOWN = 25   # contest-index rows visible before the "show more" arrow
+HARDEST_FIRST = True  # problem index and topic pages list the highest ratings first
 MARKERS = {name: (f"<!-- {name}:START -->", f"<!-- {name}:END -->")
            for name in ("BADGES", "PROBLEMS", "CONTESTS", "TOPICS")}
 
@@ -341,20 +344,37 @@ def badge(label, value, color):
     return f"![{label}](https://img.shields.io/badge/{escaped}-{value}-{color})"
 
 
+def collapsed(head, rows, shown, noun):
+    """A table whose first `shown` rows are visible and whose remaining rows sit behind GitHub's arrow."""
+    if len(rows) <= shown:
+        return "\n".join([*head, *rows])
+    rest = len(rows) - shown
+    plural = "" if rest == 1 else "s"
+    return "\n".join([
+        *head, *rows[:shown], "",
+        "<details>", f"<summary><b>Show {rest} more {noun}{plural}</b></summary>", "",
+        *head, *rows[shown:], "",
+        "</details>",
+    ])
+
+
 def update_readme(problems):
-    problems = sorted(problems, key=lambda item: (item.rating is None, item.rating or 0, item.contest, item.index))
+    sign = -1 if HARDEST_FIRST else 1
+    problems = sorted(problems, key=lambda item: (item.rating is None, sign * (item.rating or 0), item.contest, item.index))
     grouped = defaultdict(list)
     for problem in problems:
         grouped[problem.contest].append(problem)
 
-    contest_rows = ["| Contest | Round | Solved | Write-ups |", "| ---: | --- | ---: | ---: |"]
+    contest_head = ["| Contest | Round | Solved | Write-ups |", "| ---: | --- | ---: | ---: |"]
+    contest_rows = []
     writeups = 0
     for contest, entries in sorted(grouped.items(), reverse=True):
         name, total = update_contest_readme(contest, entries)
         writeups += total
         contest_rows.append(f"| {contest} | [{plain(name)}](solutions/{contest}/README.md) | {len(entries)} | {total} |")
 
-    problem_rows = ["| # | Problem | Rating | Topics |", "| --- | --- | ---: | --- |"]
+    problem_head = ["| # | Problem | Rating | Topics |", "| --- | --- | ---: | --- |"]
+    problem_rows = []
     for problem in problems:
         tags = plain(", ".join(problem.tags)) or "—"
         problem_rows.append(
@@ -374,8 +394,8 @@ def update_readme(problems):
             badge("language", "C%2B%2B", "blue"),
             badge("platform", "Codeforces", "1f8acb"),
         ]),
-        "PROBLEMS": "\n".join(problem_rows) if problems else "No problems imported yet.",
-        "CONTESTS": "\n".join(contest_rows) if grouped else "No contests imported yet.",
+        "PROBLEMS": collapsed(problem_head, problem_rows, PROBLEMS_SHOWN, "problem") if problems else "No problems imported yet.",
+        "CONTESTS": collapsed(contest_head, contest_rows, CONTESTS_SHOWN, "contest") if grouped else "No contests imported yet.",
         "TOPICS": "\n".join(topic_rows) if topics else "Topics will appear after the first import.",
     }
     readme = ROOT / "README.md"
