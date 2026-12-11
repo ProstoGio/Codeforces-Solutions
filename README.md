@@ -138,6 +138,10 @@ On Windows, use `py` in place of `python3`.
 
 The script saves the newest available accepted C++ submission for each new problem. Existing entries and edited write-ups are kept. Each [problem folder](solutions/README.md) contains its own `README.md`, the original `sol.cpp`, submission metadata, and an English `explanation.md` once generated.
 
+Edit [EXPLANATION_GUIDE.md](EXPLANATION_GUIDE.md) to adjust Gemini’s writing instructions. The guide adapts the English style from the AiaSoft Solutions guide and supports optional common mistakes and sample walkthroughs. Gemini names the technique used in each solution. The topic index comes from official Codeforces tags. Changes to the guide apply to future drafts.
+
+Gemini receives the guide, the C++ solution, public problem metadata, and the problem statement excerpt when available. The write-ups are marked as AI-assisted drafts so you can review them before publishing. The importer writes to this local checkout.
+
 </details>
 
 ---

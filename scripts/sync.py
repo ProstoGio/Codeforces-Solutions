@@ -185,16 +185,24 @@ def saved_problems():
     return problems
 
 
-def write_explanations(problems, key, model, limit):
-    pending = [problem for problem in sorted(problems, key=lambda item: item.submission, reverse=True)
-               if not (problem_folder(problem) / "explanation.md").exists()]
+def write_explanations(problems, key, model, limit, redo=None):
+    ordered = sorted(problems, key=lambda item: item.submission, reverse=True)
+    if redo:
+        wanted = {name.casefold() for name in redo}
+        pending = [problem for problem in ordered if "all" in wanted or problem.id.casefold() in wanted]
+        unknown = wanted - {"all"} - {problem.id.casefold() for problem in pending}
+        if unknown:
+            raise ValueError(f"No saved problem matches: {', '.join(sorted(unknown))}.")
+    else:
+        pending = [problem for problem in ordered if not (problem_folder(problem) / "explanation.md").exists()]
+        pending = pending[:limit]
     count = 0
-    for problem in pending[:limit]:
+    for problem in pending:
         folder = problem_folder(problem)
         print(f"Drafting {problem.id} · {problem.title}", flush=True)
         draft = generate(problem, (folder / "sol.cpp").read_text(encoding="utf-8"), key, model)
         destination = folder / "explanation.md"
-        if not destination.exists():
+        if redo or not destination.exists():
             atomic_text(destination, markdown(problem, draft))
             count += 1
     print(f"Generated {count} write-up(s).")
@@ -370,12 +378,19 @@ def arguments():
     modes.add_argument("--import-only", action="store_true", help="Fetch C++ solutions without calling Gemini")
     modes.add_argument("--explain-only", action="store_true", help="Draft write-ups for already imported solutions")
     modes.add_argument("--index-only", action="store_true", help="Refresh the indexes and problem READMEs from local files")
+    parser.add_argument("--redo", nargs="+", metavar="ID",
+                        help="Regenerate the write-ups of these problems (for example 862B 1433D), or 'all'; "
+                             "existing explanation.md files are overwritten")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--limit", type=int, default=10, help="Maximum per stage (default: 10)")
     limits.add_argument("--all", action="store_true", help="Process all available problems")
     args = parser.parse_args()
     if not args.all and args.limit < 1:
         parser.error("--limit must be at least 1")
+    if args.redo:
+        if args.import_only or args.index_only:
+            parser.error("--redo cannot be combined with --import-only or --index-only")
+        args.explain_only = True
     return args
 
 
@@ -395,7 +410,7 @@ def main():
                     import_submissions(*codeforces_keys, limit)
                     fetch_contest_titles(saved_problems())
                 if gemini_key:
-                    write_explanations(saved_problems(), gemini_key, gemini_model, limit)
+                    write_explanations(saved_problems(), gemini_key, gemini_model, limit, args.redo)
             finally:
                 update_readme(saved_problems())
         else:
