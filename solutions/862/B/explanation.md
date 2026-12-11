@@ -8,17 +8,6 @@
 
 We read the tree edges into an adjacency list and partition the vertices into two sets using a depth\-first search starting from node 1. During the traversal, we alternate node colors between 'g' and 'r', incrementing the respective partition size counters green and red, and recording the node degree in table. Once the entire tree is colored, we iterate through each node to calculate how many potential edges can be added between it and all nodes of the opposite partition that are not already adjacent. We sum these counts for all nodes and divide by two to account for bidirectional counting, then print the result.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [30-36](sol.cpp#L30-L36) | <code>cin&gt;&gt;n;</code> | Reads the number of nodes and builds the adjacency list representing the tree. |
-| [38](sol.cpp#L38) | <code>dfs(1, 'g');</code> | Starts a depth\-first search from node 1, coloring it green. |
-| [9-20](sol.cpp#L9-L20) | <code>void dfs(long long v, long long c){</code> | Marks the current vertex as used, assigns it a color, increments the corresponding color count, and records the vertex degree in the table. |
-| [22-26](sol.cpp#L22-L26) | <code>for(auto i : g[v]){</code> | Recurses on all unvisited neighbors, alternating the color passed down. |
-| [41-47](sol.cpp#L41-L47) | <code>for(long long i=1; i&lt;=n; i++){</code> | Iterates through all vertices to sum up possible missing edges to nodes of the opposite color set. |
-| [49](sol.cpp#L49) | <code>cout&lt;&lt;cnt/2&lt;&lt;"\n";</code> | Outputs the final answer divided by two, since each added edge is counted twice. |
-
 ## State the code keeps
 
 | Name | What it holds |

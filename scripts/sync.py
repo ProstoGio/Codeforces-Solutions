@@ -13,11 +13,12 @@ import time
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from codeforces import CodeforcesError, Problem, accepted_submissions, contest_names
-from generate_explanations import DEFAULT_MODEL, DraftError, generate, markdown, plain
+from generate_explanations import DEFAULT_MODEL, DraftError, Unavailable, generate, markdown, plain
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "solutions"
 TOPICS = ROOT / "by-topic"
+PAUSE_SECONDS = 6
 MARKERS = {name: (f"<!-- {name}:START -->", f"<!-- {name}:END -->")
            for name in ("BADGES", "PROBLEMS", "CONTESTS", "TOPICS")}
 
@@ -196,16 +197,29 @@ def write_explanations(problems, key, model, limit, redo=None):
     else:
         pending = [problem for problem in ordered if not (problem_folder(problem) / "explanation.md").exists()]
         pending = pending[:limit]
-    count = 0
-    for problem in pending:
+    count, skipped, in_a_row = 0, [], 0
+    for position, problem in enumerate(pending):
         folder = problem_folder(problem)
+        if position:
+            time.sleep(PAUSE_SECONDS)  # stay under Gemini's requests-per-minute limit
         print(f"Drafting {problem.id} · {problem.title}", flush=True)
-        draft = generate(problem, (folder / "sol.cpp").read_text(encoding="utf-8"), key, model)
+        try:
+            draft = generate(problem, (folder / "sol.cpp").read_text(encoding="utf-8"), key, model)
+        except Unavailable as error:
+            skipped.append(problem.id)
+            in_a_row += 1
+            print(f"  Skipped for now. {error}", flush=True)
+            if in_a_row == 3:
+                raise DraftError("Gemini was unavailable for 3 problems in a row. Try again in a few minutes.") from None
+            continue
+        in_a_row = 0
         destination = folder / "explanation.md"
         if redo or not destination.exists():
             atomic_text(destination, markdown(problem, draft))
             count += 1
     print(f"Generated {count} write-up(s).")
+    if skipped:
+        print(f"Skipped {len(skipped)} after Gemini errors: {', '.join(skipped)}. Run the same command again to retry.")
 
 
 def update_topic_index(problems):

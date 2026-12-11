@@ -8,16 +8,6 @@
 
 We read two integers a and b from the input. We then iterate through all even integers i from 2 up to a fixed bound of 1000. For each even integer, we check whether the value (i \* i) / 2 does not exceed either a or b. If it satisfies the condition for both inputs, we update our answer variable mx to i. After checking all candidates up to 1000, we print the final value of mx.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6](sol.cpp#L6) | <code>cin&gt;&gt;a&gt;&gt;b;</code> | Reads the two input integers into variables a and b. |
-| [7](sol.cpp#L7) | <code>for(int i=2; i&lt;=1000; i=i+2){</code> | Iterates through all even integers i from 2 up to 1000 with a step of 2. |
-| [8](sol.cpp#L8) | <code>if((i*i)/2&lt;=a &amp;&amp; (i*i)/2&lt;=b){</code> | Checks if half of the square of i is less than or equal to both a and b. |
-| [9](sol.cpp#L9) | <code>mx=i;</code> | Updates the maximum valid integer mx to the current value of i. |
-| [12](sol.cpp#L12) | <code>cout&lt;&lt;mx&lt;&lt;"\n";</code> | Prints the final maximum value found. |
-
 ## State the code keeps
 
 | Name | What it holds |

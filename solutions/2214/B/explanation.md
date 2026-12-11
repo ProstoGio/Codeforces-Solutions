@@ -8,12 +8,6 @@
 
 The program solves the problem by directly printing the predetermined string 1F601 without reading any input or performing any computations. It serves as a fixed\-answer stub for the special problem.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6](sol.cpp#L6) | <code>cout&lt;&lt;"1F601";</code> | The program directly prints the hardcoded string 1F601 to standard output. |
-
 ## Why it works
 
 The problem statement expects a static output for this specific task, which the program supplies directly.

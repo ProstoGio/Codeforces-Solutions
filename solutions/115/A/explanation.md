@@ -8,16 +8,6 @@
 
 We read the employee manager relationships and represent them as directed edges pointing from each employee to their manager. Since each employee has at most one manager and there are no cycles, the company structure forms a collection of trees rooted at employees with no manager. To find the minimum number of groups, which equals the maximum depth of any tree, we launch a depth\-first search from every employee node upward to their managers. For each start node, we count how many nodes are visited along the path to the root. We keep track of the maximum count obtained over all starting nodes and print this value as the answer.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [20-27](sol.cpp#L20-L27) | <code>cin&gt;&gt;n;</code> | Reads the number of employees and builds the graph by adding a directed edge from each employee to their manager. |
-| [29-35](sol.cpp#L29-L35) | <code>for(int i=1; i&lt;=n; i++){</code> | Iterates through each employee as a starting node, running a depth\-first search to find the chain length up to the root. |
-| [8-16](sol.cpp#L8-L16) | <code>void dfs(int v){</code> | Recursively visits unvisited managers, marking nodes and incrementing the count for each step along the chain. |
-| [31-34](sol.cpp#L31-L34) | <code>mx=max(mx, cnt);</code> | Updates the maximum chain length found so far, then resets the visited array and counter for the next traversal. |
-| [45-46](sol.cpp#L45-L46) | <code>cout&lt;&lt;mx;</code> | Prints the maximum group count required, which corresponds to the maximum depth among all employee hierarchies. |
-
 ## State the code keeps
 
 | Name | What it holds |

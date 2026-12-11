@@ -8,16 +8,6 @@
 
 We first sort all book heights in non\-decreasing order. Then we construct the final shelf arrangement by placing elements alternately at the leftmost available position and rightmost available position, moving inwards. After building this sequence, we scan from the left to count books visible from the left up to the global maximum, and scan from the right for books strictly greater than running maximums to the right of the peak. Finally, we output the total visible count and the resulting arrangement.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-12](sol.cpp#L5-L12) | <code>int t; cin&gt;&gt;t;</code> | Read the number of test cases and loop over them, reading the array of book heights. |
-| [14-28](sol.cpp#L14-L28) | <code>sort(h.begin(), h.end());</code> | Sort the book heights in ascending order, then alternately place elements from even and odd indices into the ends of a new array h2 moving inward. |
-| [30-38](sol.cpp#L30-L38) | <code>int ans=0;</code> | Count how many books are visible from the left by scanning h2 from left to right and tracking the running maximum mx1. |
-| [40-46](sol.cpp#L40-L46) | <code>int mx2=0;</code> | Count how many additional books are visible from the right by scanning h2 from the right end down to idx1 and tracking the running maximum mx2. |
-| [48-51](sol.cpp#L48-L51) | <code>cout&lt;&lt;ans&lt;&lt;"\n";</code> | Print the total number of visible books and the constructed arrangement of heights. |
-
 ## State the code keeps
 
 | Name | What it holds |

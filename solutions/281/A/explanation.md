@@ -8,12 +8,6 @@
 
 Read the nonempty input word. Convert just its first character with toupper. Print the resulting string with the remaining characters preserved.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [8](sol.cpp#L8) | <code>word[0]=char(toupper(word[0]));</code> | Updates only the leading character. |
-
 ## Why it works
 
 The operation asks for a change only at position zero. Assigning that character’s uppercase form updates precisely that position, including the case where it is already uppercase.

@@ -8,17 +8,6 @@
 
 We read two integers n and m alongside a digit d. The algorithm computes the greatest common divisor of n and m using the Euclidean algorithm with variables mx and mn. Once the greatest common divisor is found, its value is stored in cnt. If cnt exceeds one million, the code caps the output length at one million characters. Finally, it constructs a string consisting of the digit d repeated cnt times (converted to a character via d + 48) and prints the resulting string.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6](sol.cpp#L6) | <code>cin&gt;&gt;n&gt;&gt;m&gt;&gt;d;</code> | Reads the three input values representing two numbers and a digit. |
-| [7](sol.cpp#L7) | <code>long long mx=max(n, m), mn=min(n, m);</code> | Assigns the larger input to mx and the smaller to mn. |
-| [8-16](sol.cpp#L8-L16) | <code>while(true){</code> | Computes the greatest common divisor of n and m using the Euclidean algorithm. |
-| [18](sol.cpp#L18) | <code>long long cnt=max(mn, mx);</code> | Stores the resulting GCD value in cnt. |
-| [19-24](sol.cpp#L19-L24) | <code>if(cnt&gt;1000000){</code> | If the GCD exceeds one million, caps the output length at one million repeated digits. |
-| [25-31](sol.cpp#L25-L31) | <code>}else{</code> | Otherwise, appends the character corresponding to digit d to answer cnt times and prints it. |
-
 ## State the code keeps
 
 | Name | What it holds |

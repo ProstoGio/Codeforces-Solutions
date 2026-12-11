@@ -8,17 +8,6 @@
 
 We read the prices of the shops into a vector x and the daily budgets into a vector m. We sort x in ascending order. For each day's budget, we use binary search to find the number of elements in x that are less than or equal to the budget. Finally, we print this count for each day.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-8](sol.cpp#L5-L8) | <code>cin&gt;&gt;n; vector&lt;int&gt; x(n); for(int i=0; i&lt;n; i++)cin&gt;&gt;x[i];</code> | Reads the number of shops and populates the vector x with the price of each shop. |
-| [9-11](sol.cpp#L9-L11) | <code>cin&gt;&gt;q; vector&lt;int&gt; m(q); for(int i=0; i&lt;q; i++)cin&gt;&gt;m[i];</code> | Reads the number of days and populates the vector m with the coin budget for each day. |
-| [13](sol.cpp#L13) | <code>sort(x.begin(), x.end());</code> | Sorts the shop prices in ascending order to enable binary search. |
-| [18-20](sol.cpp#L18-L20) | <code>for(int i=0; i&lt;q; i++){ int cash=m[i]; int l=0, r=n;</code> | Loops through each query day, setting up the search range for the budget cash. |
-| [21-25](sol.cpp#L21-L25) | <code>while(l&lt;r){ int mid=(l+r)/2; if(x[mid]&lt;=cash)l=mid+1; else r=mid; }</code> | Performs an upper bound binary search to find the count of shops with prices less than or equal to cash. |
-| [26](sol.cpp#L26) | <code>cout&lt;&lt;l&lt;&lt;"\n";</code> | Prints the resulting number of affordable shops for the current day. |
-
 ## State the code keeps
 
 | Name | What it holds |

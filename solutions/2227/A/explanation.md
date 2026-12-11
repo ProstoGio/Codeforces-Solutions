@@ -8,16 +8,6 @@
 
 The program processes multiple test cases by reading two integers, x and y, for each test case. It checks whether both numbers are odd using the modulo operator. If both x and y have an odd parity, it outputs 'No'. Otherwise, it outputs 'Yes'.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-6](sol.cpp#L5-L6) | <code>cin&gt;&gt;t;</code> | Read the number of test cases into t. |
-| [7](sol.cpp#L7) | <code>while(t--){</code> | Iterate through each test case. |
-| [8-9](sol.cpp#L8-L9) | <code>cin&gt;&gt;x&gt;&gt;y;</code> | Read the two integer coordinates or values x and y for the current test case. |
-| [10](sol.cpp#L10) | <code>if(x%2!=0 &amp;&amp; y%2!=0){</code> | Check if both x and y are odd numbers. |
-| [11-14](sol.cpp#L11-L14) | <code>cout&lt;&lt;"No\n"; }else{ cout&lt;&lt;"Yes\n"; }</code> | Print 'No' if both are odd, otherwise print 'Yes'. |
-
 ## State the code keeps
 
 | Name | What it holds |

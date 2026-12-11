@@ -8,12 +8,6 @@
 
 Start at vertex 1 with distance zero. Whenever an edge offers a shorter route, update the distance and store the vertex that supplied it. Once the queue empties, follow those parent pointers from n back to 1 and reverse the path.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [24](sol.cpp#L24) | <code>p[u]=v;</code> | Remembers the predecessor for the newly improved distance. |
-
 ## Why it works
 
 Nonnegative edge weights make the smallest current tentative distance final when its vertex first reaches the front of the heap. Each successful relaxation stores a real edge on a shortest route to its endpoint. A later stale heap entry can rescan edges using the current distance, which does not invalidate the result.

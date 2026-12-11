@@ -8,12 +8,6 @@
 
 The program directly outputs a hardcoded string C2 to the standard output stream and then terminates.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6](sol.cpp#L6) | <code>cout&lt;&lt;"C"&lt;&lt;2;</code> | Prints the hardcoded string C2 directly to standard output. |
-
 ## Why it works
 
 The problem can be solved by directly printing the predetermined output C2 without reading any input or performing any computations.

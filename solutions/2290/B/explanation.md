@@ -8,16 +8,6 @@
 
 We simulate the automatic behavior of the pen by keeping track of the expected color in ind. Initially, the pen writes in red, but since the pen's color can be manually set before writing the first letter, we set ind to s\[0\] and charge a manual switch if s\[0\] is 'B'. For each subsequent character, if it matches ind, the pen naturally transitions to the opposite color for the next step, so we toggle ind. If it does not match ind, we must perform a manual switch, incrementing cnt. Finally, we output cnt for each test case.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-6](sol.cpp#L5-L6) | <code>int t; cin&gt;&gt;t; while(t--){</code> | Reads the number of test cases and processes each test case in a loop. |
-| [7-10](sol.cpp#L7-L10) | <code>int n; cin&gt;&gt;n; string s; cin&gt;&gt;s;</code> | Reads the length of the string and the string itself for the current test case. |
-| [11-12](sol.cpp#L11-L12) | <code>char ind=s[0]; int cnt=(ind=='R') ? 0 : 1;</code> | Initializes the expected pen color ind to the first character of the string and sets cnt to 1 if the first character is 'B' or 0 if it is 'R'. |
-| [13-19](sol.cpp#L13-L19) | <code>for(int i=0; i&lt;s.size(); i++){ if(s[i]==ind){ ind=(ind=='R') ? 'B' : 'R'; }else{ cnt++; } }</code> | Iterates through each character in the string, toggling the expected color if it matches the current expected color, or incrementing the manual switch count cnt otherwise. |
-| [20](sol.cpp#L20) | <code>cout&lt;&lt;cnt&lt;&lt;"\n";</code> | Prints the total number of manual switches needed for the string. |
-
 ## State the code keeps
 
 | Name | What it holds |

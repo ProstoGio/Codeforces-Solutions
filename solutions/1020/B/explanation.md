@@ -8,16 +8,6 @@
 
 We model the badge problem as a functional directed graph where each student has out\-degree one. To find which student receives the second hole starting from any student i, we run a depth\-first search simulation from i. During the traversal, we mark each visited node. When we encounter a node that has already been marked as visited in the current search, that node is the repeat visitor and we store it in ans. After finding the answer for student i, we print it, clear the answer container, and completely reset the used array before running the search for the next student.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [20-25](sol.cpp#L20-L25) | <code>cin&gt;&gt;n;</code> | Reads the number of students and builds the directed graph by adding an outgoing edge from each student to their reported culprit. |
-| [27-28](sol.cpp#L27-L28) | <code>for(int i=1; i&lt;=n; i++){ dfs(i);</code> | Iterates through each student as the starting point and initiates a depth\-first search to simulate the process. |
-| [8-9](sol.cpp#L8-L9) | <code>void dfs(int v){ used[v]=1;</code> | Marks the current student as visited in the traversal. |
-| [10-16](sol.cpp#L10-L16) | <code>for(auto i : g[v]){ if(!used[i]){ dfs(i); }else{ ans.push_back(i); } }</code> | Traverses the unvisited neighbor or records the already visited node as the answer when a cycle is closed. |
-| [29-32](sol.cpp#L29-L32) | <code>cout&lt;&lt;ans[0]&lt;&lt;" "; ans.clear(); used.clear(); used.resize(n+1, 0);</code> | Prints the first recorded node, clears the answer vector, and resets the visited array for the next starting student. |
-
 ## State the code keeps
 
 | Name | What it holds |

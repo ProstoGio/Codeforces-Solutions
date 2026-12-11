@@ -8,17 +8,6 @@
 
 We use a Disjoint Set Union data structure to identify redundant edges in the given graph. As we read each of the n \- 1 edges, we call union\_set. If the two endpoints are already in the same set, we record the edge in the roads vector as a redundant road that can be removed. Otherwise, we merge their sets. After processing all edges, we collect the roots of all separate connected components into the leaders vector. To connect all components into a single tree, we need leaders.size() \- 1 new roads. For each operation, we close a redundant road from roads and build a new road connecting adjacent component leaders.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [8-11](sol.cpp#L8-L11) | <code>void make_set(int v){</code> | Initializes each city as its own parent with a set size of one. |
-| [13-16](sol.cpp#L13-L16) | <code>int find_set(int v){</code> | Finds the representative of the set containing vertex v using path compression. |
-| [18-28](sol.cpp#L18-L28) | <code>void union_set(int aa, int bb){</code> | Unites two sets or records the edge as redundant if they already belong to the same set. |
-| [31-39](sol.cpp#L31-L39) | <code>for(int i=0; i&lt;n-1; i++){</code> | Reads all existing roads, processing each through union\_set to find extra edges and connected components. |
-| [41-46](sol.cpp#L41-L46) | <code>vector&lt;int&gt; leaders;</code> | Collects the root representative of each connected component. |
-| [47-50](sol.cpp#L47-L50) | <code>cout&lt;&lt;leaders.size()-1&lt;&lt;"\n";</code> | Prints the total number of operations needed followed by the specific road closures and new connections. |
-
 ## State the code keeps
 
 | Name | What it holds |

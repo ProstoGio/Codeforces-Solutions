@@ -8,12 +8,6 @@
 
 Keep pointers to the two ends of the remaining row. On each turn, add the larger endpoint to the current player’s score and move that endpoint inward. Turn parity selects whose score gets the card.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [14](sol.cpp#L14) | <code>for(int m=0; m&lt;n; m++){</code> | Runs one turn per card, with parity deciding the player. |
-
 ## Why it works
 
 After each move, the untouched cards remain one contiguous interval. The two pointers therefore always expose the legal choices, and selecting the larger endpoint reproduces the stated rules exactly.

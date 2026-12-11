@@ -8,16 +8,6 @@
 
 We read each test case with its integer array h. We sort the array to easily identify the smallest element mn at h\[0\] and the largest element mx at h\[n\-1\]. We then compute the value k as mx + 1 \- mn, which represents the difference plus one. Finally, we output k for each test case.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-7](sol.cpp#L5-L7) | <code>cin&gt;&gt;t; while(t--){</code> | Reads the number of test cases and loops over each one. |
-| [8-11](sol.cpp#L8-L11) | <code>vector&lt;int&gt; h(n); for(int i=0; i&lt;n; i++)cin&gt;&gt;h[i];</code> | Reads the number of elements and populates the vector h. |
-| [12-14](sol.cpp#L12-L14) | <code>sort(h.begin(), h.end()); int mn=h[0]; int mx=h[n-1];</code> | Sorts the array and extracts the minimum element mn and maximum element mx. |
-| [16](sol.cpp#L16) | <code>int k=mx+1-mn;</code> | Computes the answer based on the span between the maximum and minimum values. |
-| [18](sol.cpp#L18) | <code>cout&lt;&lt;k&lt;&lt;"\n";</code> | Prints the computed result for the current test case. |
-
 ## State the code keeps
 
 | Name | What it holds |

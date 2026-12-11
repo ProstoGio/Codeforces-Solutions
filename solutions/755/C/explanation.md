@@ -8,15 +8,6 @@
 
 We solve the problem by using a Disjoint Set Union (DSU) data structure to group connected vertices together. First, we read the number of vertices n and initialize each vertex as an independent set using make\_set. Then, for each vertex from 1 to n, we read its most distant relative index and unite the vertex with its relative using union\_set. Since each tree in the forest contains at least one edge or vertex, connecting every node to its given relative merges all nodes belonging to the same tree into a single connected component. Finally, we count how many set roots exist by checking where p\[i\] equals i, and print this total component count as the number of trees.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [31-32](sol.cpp#L31-L32) | <code>cin&gt;&gt;n; for(int i=1; i&lt;=n; i++)make_set(i);</code> | Read the number of vertices and initialize each vertex as its own disjoint set. |
-| [34-37](sol.cpp#L34-L37) | <code>for(int i=1; i&lt;=n; i++){ cin&gt;&gt;a[i]; union_set(i, a[i]); }</code> | Read the given relative pointer for each vertex and merge its set with the target vertex set. |
-| [39-42](sol.cpp#L39-L42) | <code>int qnt = 0; for(int i=1; i&lt;=n; i++){ if(i==p[i])qnt++; }</code> | Count how many roots exist, which corresponds to the total number of connected components. |
-| [44](sol.cpp#L44) | <code>cout&lt;&lt;qnt&lt;&lt;"\n";</code> | Print the final count of connected components, representing the number of trees. |
-
 ## State the code keeps
 
 | Name | What it holds |

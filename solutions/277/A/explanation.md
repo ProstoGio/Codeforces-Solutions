@@ -8,17 +8,6 @@
 
 We model employees and their shared languages using a Disjoint Set Union (DSU) data structure. For each employee, we read their list of known languages. We maintain a map mp to track the last employee who spoke each language. When an employee knows a language already encountered with a previous employee, we union the two employees together in the DSU structure. After processing all employees and languages, we count the total number of connected components. If all employees know zero languages, we need to pay to teach one language to every employee, so the answer is the number of components. Otherwise, the minimum cost is the number of connected components minus one.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [34](sol.cpp#L34) | <code>for(int i=1; i&lt;=n; i++)make_set(i);</code> | Initialize each employee as an individual set in the DSU structure. |
-| [36-39](sol.cpp#L36-L39) | <code>if(k==0)fls++;</code> | Read each employee's language count and increment fls if an employee knows zero languages. |
-| [40-42](sol.cpp#L40-L42) | <code>while(k--){</code> | Iterate through each language known by the current employee. |
-| [46-51](sol.cpp#L46-L51) | <code>if(mp.find(v)==mp.end()){</code> | Check if the language has been seen before among previous employees. |
-| [58-61](sol.cpp#L58-L61) | <code>for(int i=1; i&lt;=n; i++){</code> | Count the number of connected components among the employees. |
-| [66-67](sol.cpp#L66-L67) | <code>if(fls==n)cout&lt;&lt;cnt;</code> | Print the number of connections needed, which is equal to the number of components minus one, except when no employee knows any language. |
-
 ## State the code keeps
 
 | Name | What it holds |

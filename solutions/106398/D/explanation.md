@@ -8,17 +8,6 @@
 
 The program reads grid dimensions n and m. If m equals 1, it outputs a vertical line of asterisks. Otherwise, it fills an n by m character array with hash symbols. Starting from the top\-left corner (1, 1), it carves a path down to row n by incrementing the row index and adjusting the column index based on a bouncing direction that alternates between the left and right boundaries of the grid. Finally, it prints the resulting grid containing '\#' and '\*' characters.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [3-4](sol.cpp#L3-L4) | <code>int n, m; char c[550][550];</code> | Declares the grid dimensions n and m and the fixed\-size character grid c. |
-| [8-11](sol.cpp#L8-L11) | <code>if(m==1){ for(int i=1; i&lt;=n; i++)cout&lt;&lt;"*\n"; return 0; }</code> | Handles the special case when m equals 1 by printing a single column of asterisks. |
-| [14-18](sol.cpp#L14-L18) | <code>for(int i=1; i&lt;=n; i++){ for(int j=1; j&lt;=m; j++){ c[i][j]='#'; } }</code> | Initializes the grid c with '\#' characters. |
-| [20-21](sol.cpp#L20-L21) | <code>int x=1, y=1; int dir=1;</code> | Sets the starting position at the top\-left corner (1, 1) and movement direction to right. |
-| [23-32](sol.cpp#L23-L32) | <code>while(x&lt;=n){ c[x][y]='*'; if(x==n)break; if(y==m)dir=-1; else if(y==1)dir=1; x++; y+=dir; }</code> | Traverses downward row by row, marking cells with '\*' and bouncing horizontally between columns 1 and m. |
-| [34-39](sol.cpp#L34-L39) | <code>for(int i=1; i&lt;=n; i++){ for(int j=1; j&lt;=m; j++){ cout&lt;&lt;c[i][j]; } cout&lt;&lt;"\n"; }</code> | Prints the final grid row by row. |
-
 ## State the code keeps
 
 | Name | What it holds |

@@ -8,14 +8,6 @@
 
 The program solves the problem by reading the number of test cases and then for each test case reading an integer n. It uses n as an index into a predefined string answer, outputting the corresponding character. This maps each specific input value directly to its expected output character.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5](sol.cpp#L5) | <code>string answer=" bigchadjeff";</code> | Initializes a string containing the answers mapped by index. |
-| [6-7](sol.cpp#L6-L7) | <code>int t; cin&gt;&gt;t;</code> | Reads the number of test cases. |
-| [8-12](sol.cpp#L8-L12) | <code>while(t--){</code> | Loops through each test case, reads the integer n, and prints the character at answer\[n\]. |
-
 ## State the code keeps
 
 | Name | What it holds |

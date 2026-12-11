@@ -4,7 +4,7 @@
   <tr><td><b>Platform</b></td><td><a href="https://codeforces.com">Codeforces</a></td></tr>
   <tr><td><b>Contest</b></td><td><a href="https://codeforces.com/contest/2014">#2014</a></td></tr>
   <tr><td><b>Solved</b></td><td>1</td></tr>
-  <tr><td><b>Write-ups</b></td><td>0</td></tr>
+  <tr><td><b>Write-ups</b></td><td>1</td></tr>
 </table>
 
 ---
@@ -13,7 +13,7 @@
 
 | # | Problem | Rating | Topics | C++ | Write-up |
 | --- | --- | ---: | --- | --- | --- |
-| A | [Robin Helps](A/README.md) | 800 | greedy, implementation | [Code](A/sol.cpp) | Pending |
+| A | [Robin Helps](A/README.md) | 800 | greedy, implementation | [Code](A/sol.cpp) | [Read](A/explanation.md) |
 
 ---
 

@@ -8,16 +8,6 @@
 
 We solve the basketball exercise by using dynamic programming to track the maximum total height we can achieve by alternately picking players from two rows. We store the input heights in a 2D array g and maintain a dp table where dp\[0\]\[i\] represents the maximum height ending at row 0, column i, and dp\[1\]\[i\] represents the maximum height ending at row 1, column i. Instead of scanning back through all previous column choices, the implementation maintains running maximums mxF and mxS of the valid alternative choices from the opposite row up to the previous index. For each new index, we add the current player's height to the best available prior choice from the other row, and then update our running maximums. Finally, we output the maximum value between mxF and mxS.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [9-14](sol.cpp#L9-L14) | <code>cin&gt;&gt;n;</code> | Reads the number of elements and populates the two rows of height values into g. |
-| [16-17](sol.cpp#L16-L17) | <code>dp[0][0]=g[0][0];</code> | Initializes the base cases for the dynamic programming table at the first index. |
-| [19-20](sol.cpp#L19-L20) | <code>long long mxF=dp[0][0];</code> | Sets up running maximum variables mxF and mxS to keep track of the best previous alternative choices. |
-| [24-30](sol.cpp#L24-L30) | <code>for(long long i=1; i&lt;n; i++){</code> | Iterates through the remaining indices to compute optimal heights and update the running maximums. |
-| [32-34](sol.cpp#L32-L34) | <code>long long mx=max(mxF, mxS);</code> | Finds the global maximum between the two final states and prints the result. |
-
 ## State the code keeps
 
 | Name | What it holds |

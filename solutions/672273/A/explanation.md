@@ -8,18 +8,6 @@
 
 The code solves a reachability problem on a directed graph using depth\-first search traversals. First, it reads the graph structure into an adjacency list g. It then runs a DFS starting from vertex s, followed by additional DFS calls for any unvisited vertices to record their post\-order exit times in t\_out. After reversing t\_out, it resets the visited state and counts components or reachability extensions using a second DFS variant dfs2. Finally, it prints the accumulated answer count.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [8-17](sol.cpp#L8-L17) | <code>void dfs(int v){</code> | Performs a standard depth\-first search to compute the exit times of vertices and record them in t\_out. |
-| [19-26](sol.cpp#L19-L26) | <code>void dfs2(int v){</code> | Performs another depth\-first search to mark all reachable vertices from a given starting vertex. |
-| [30-31](sol.cpp#L30-L31) | <code>cin&gt;&gt;n&gt;&gt;m&gt;&gt;s;</code> | Reads the number of vertices n, edges m, and start vertex s, then populates the adjacency list g. |
-| [34-39](sol.cpp#L34-L39) | <code>dfs(s);</code> | Runs dfs starting from s, and then runs dfs on any unvisited vertices to ensure all components are processed. |
-| [40-43](sol.cpp#L40-L43) | <code>reverse(t_out.begin(), t_out.end());</code> | Clears and resets the used vector, reverses t\_out, and initiates dfs2 from the source s. |
-| [44-49](sol.cpp#L44-L49) | <code>if(!used[t_out[i]]){</code> | Iterates through the sorted exit times, incrementing the answer and invoking dfs2 on any unvisited vertices. |
-| [53](sol.cpp#L53) | <code>cout&lt;&lt;answer&lt;&lt;"\n";</code> | Prints the final computed answer. |
-
 ## State the code keeps
 
 | Name | What it holds |

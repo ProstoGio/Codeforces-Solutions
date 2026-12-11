@@ -8,15 +8,6 @@
 
 The code aims to balance the number of 'x' and 'X' characters in a given string so that each occurs in equal proportion, minimizing the number of character replacements. First, it reads the input string and tallies the counts of 'x' and 'X'. Depending on which character is more frequent, it iterates through the string from left to right, changing the excess characters into the deficient ones. The modification stops as soon as the target count of half the string length is reached for the deficient character. Finally, it outputs the total number of changes made and the modified string.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [7-8](sol.cpp#L7-L8) | <code>cin&gt;&gt;n;</code> | Reads the length of the string and the string itself into variables. |
-| [9-12](sol.cpp#L9-L12) | <code>for(int i=0; i&lt;n; i++){</code> | Counts the initial frequencies of uppercase 'X' and lowercase 'x' characters. |
-| [13-24](sol.cpp#L13-L24) | <code>if(x&gt;=X){</code> | If lowercase characters are at least as numerous as uppercase ones, converts excess lowercase characters to uppercase until uppercase count reaches half the total length. |
-| [25-37](sol.cpp#L25-L37) | <code>}else{</code> | Otherwise, converts excess uppercase characters to lowercase until lowercase count reaches half the total length. |
-
 ## State the code keeps
 
 | Name | What it holds |

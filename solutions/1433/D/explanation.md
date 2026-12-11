@@ -8,18 +8,6 @@
 
 We read each test case and collect the district gangs in a set and map. If there is only one unique gang, connecting all districts is impossible, so we print NO. Otherwise, we start a custom DFS from a district of the first gang and greedily traverse to districts of different gangs to form a connected path of alternating gang types. After the DFS visits a subset of districts, any remaining unvisited districts are attached directly to a district of a different gang using the pre\-grouped gang lists. Finally, we reset all global data structures for the subsequent test cases.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [58-67](sol.cpp#L58-L67) | <code>cin&gt;&gt;t;</code> | Reads the number of test cases and processes each test case by reading the district gang assignments, populating maps and sets. |
-| [68-72](sol.cpp#L68-L72) | <code>if(gangs.size()==1){</code> | Checks if all districts belong to the same gang, printing NO and resetting state if true. |
-| [82-85](sol.cpp#L82-L85) | <code>int g1 = *(gangs.begin());</code> | Picks the first gang and its first district as the starting point for the DFS traversal. |
-| [24-55](sol.cpp#L24-L55) | <code>void dfs(int v, int g){</code> | Performs a custom DFS traversal that visits districts belonging to alternating gangs to build a spanning path without connecting same\-gang districts. |
-| [87-90](sol.cpp#L87-L90) | <code>cout&lt;&lt;"YES\n";</code> | Prints YES and outputs the edges formed by consecutive nodes in the path. |
-| [92-105](sol.cpp#L92-L105) | <code>for(int i=1; i&lt;=n; i++){</code> | Connects any remaining unvisited districts to a district belonging to a different gang. |
-| [107](sol.cpp#L107) | <code>reset();</code> | Clears all global data structures and counters for the next test case. |
-
 ## State the code keeps
 
 | Name | What it holds |

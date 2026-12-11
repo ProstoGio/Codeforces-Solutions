@@ -8,15 +8,6 @@
 
 The program reads a string and partitions it into consecutive disjoint two\-character pairs by stepping through indices with a stride of two. It maintains a set to store unique pairs and a size tracker to determine when a newly inserted pair is distinct. Each time a new distinct pair is inserted into the set, the answer counter is incremented. Finally, the total count of unique pairs is printed.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6-8](sol.cpp#L6-L8) | <code>cin&gt;&gt;s;</code> | Reads the input string and initializes a set and its size tracker. |
-| [9-13](sol.cpp#L9-L13) | <code>for(int i=1; i&lt;s.size(); i=i+2){</code> | Iterates through the string in steps of two, extracts consecutive pairs of characters, and inserts them into the set. |
-| [14-17](sol.cpp#L14-L17) | <code>if(sz!=st.size()){</code> | Checks if the set size increased, and if so, increments the answer counter and updates the size tracker. |
-| [19](sol.cpp#L19) | <code>cout&lt;&lt;answer&lt;&lt;"\n";</code> | Prints the final count of unique character pairs. |
-
 ## State the code keeps
 
 | Name | What it holds |

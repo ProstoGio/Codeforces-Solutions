@@ -8,16 +8,6 @@
 
 We model the chemicals and their reactions as a graph where each connected component represents a group of chemicals that can react with one another. We use a Disjoint Set Union (DSU) data structure to maintain these connected components, initializing each chemical as a separate set and performing unions for every given reaction pair. After processing all reactions, we iterate through all elements to identify the representatives of each connected component. For every component of size k, pouring its chemicals in an optimal order doubles the danger k \- 1 times, contributing a factor of 2^(k \- 1) to the total danger. We accumulate these factors starting from an initial danger of 1 and print the final result.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [31](sol.cpp#L31) | <code>for(int i=1; i&lt;=n; i++)make_set(i);</code> | Initializes each chemical as its own set with a size of 1. |
-| [32-36](sol.cpp#L32-L36) | <code>for(int i=0; i&lt;m; i++){</code> | Reads each reaction pair and merges their sets using union\_set. |
-| [38-41](sol.cpp#L38-L41) | <code>for(int i=1; i&lt;=n; i++){</code> | Finds all set representatives and collects them in the leaders vector. |
-| [43-46](sol.cpp#L43-L46) | <code>long long ans=1;</code> | Computes the total danger by multiplying 2 to the power of (size \- 1) for each connected component. |
-| [48](sol.cpp#L48) | <code>cout&lt;&lt;ans&lt;&lt;"\n";</code> | Prints the final accumulated danger. |
-
 ## State the code keeps
 
 | Name | What it holds |

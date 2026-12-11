@@ -8,12 +8,6 @@
 
 Enumerate every pair of endpoints for a nonempty subarray. Copy the input, flip all bits inside that interval, and count the resulting ones. Keep the largest count across the trials.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [16](sol.cpp#L16) | <code>vector&lt;int&gt; v=a;</code> | Starts each interval trial from a fresh copy. |
-
 ## Why it works
 
 Every allowed flip has exactly one pair of endpoints. The program simulates each candidate independently from the original array, so the largest simulated count is the optimum.

@@ -8,16 +8,6 @@
 
 We read inputs n, x, and y. We first check whether both upward and downward extensions violate the boundaries 1 and n. If they do, we output No and exit. Otherwise, we choose between two constructive branches depending on whether an upward or downward span fits within the limits 1 to n. Within the chosen branch, we populate a vector a by stepping outward from y, reversing part of the segment, and then appending the remaining elements sequentially. Finally, we print Yes and output the contents of vector a.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [6](sol.cpp#L6) | <code>cin&gt;&gt;n&gt;&gt;x&gt;&gt;y;</code> | Reads the problem parameters n, x, and y from standard input. |
-| [7-10](sol.cpp#L7-L10) | <code>if(y+x-1&gt;n &amp;&amp; y-x+1&lt;1){</code> | Checks if the requested bounds are impossible to satisfy in both directions, printing No and terminating if so. |
-| [12-31](sol.cpp#L12-L31) | <code>if(y+x-1&lt;=n){</code> | Constructs the sequence in increasing order starting around y when the right\-side limit is within n. |
-| [32-52](sol.cpp#L32-L52) | <code>}else if(y-x+1&gt;=1){</code> | Constructs the sequence in decreasing order starting around y when the left\-side limit is within 1. |
-| [54-58](sol.cpp#L54-L58) | <code>cout&lt;&lt;"Yes\n";</code> | Prints Yes followed by the generated sequence elements separated by spaces. |
-
 ## State the code keeps
 
 | Name | What it holds |

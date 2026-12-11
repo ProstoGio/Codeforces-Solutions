@@ -8,12 +8,6 @@
 
 Count the uppercase and lowercase letters in the input word. Choose uppercase only when uppercase letters have a strict majority. Print each character in the chosen case.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [13](sol.cpp#L13) | <code>if(big==small){</code> | Handles the tie explicitly before testing for an uppercase majority. |
-
 ## Why it works
 
 Making the word uppercase changes exactly the lowercase letters, and making it lowercase changes exactly the uppercase letters. Choosing the more frequent case minimizes changes, with lowercase chosen for a tie.

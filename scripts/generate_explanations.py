@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -60,7 +61,7 @@ RULES = """\
 Grounding rules. A script checks them and rejects drafts that break them.
 
 1. You are explaining THIS code, not the standard solution to the problem. Read the numbered source line by line before writing. When the code reaches the answer by a different route than the textbook solution (extra arrays, per-vertex counters, a custom pointer, a different formula), describe the route the code takes. You may add that it equals the standard formula, but only after describing what the code does. Never mention a formula, array, or step that is not in the code.
-2. code_walkthrough: walk through the code from top to bottom in 3 to 8 steps. For each step give the line range as "start-end" (or a single line number), a verbatim quote copied exactly from those lines (one line, under 80 characters), and one sentence on what it does. Every quote is verified against the source.
+2. code_walkthrough: a private reading check that is never shown to the reader, so keep it short. Walk through the code from top to bottom in 3 to 6 steps. For each step give the line range as "start-end" (or a single line number), a verbatim quote copied exactly from those lines (one line, under 80 characters), and one sentence on what it does. Every quote is verified against the source.
 3. state: list every global or long-lived variable, array, table, map, or counter that carries information between steps. Use the exact identifier from the code as the name (for an element write for example table[v][1]; the identifier before the bracket is checked). Say what it stores and why the algorithm needs it.
 4. approach must agree with code_walkthrough and state, and should refer to identifiers by name.
 5. visual: include one only when it helps the reader see how the code builds or uses a table, DP array, counter array, graph, tree, queue, or another constructed structure. Otherwise set kind to "none".
@@ -76,6 +77,21 @@ LINE_RANGE = re.compile(r"^\s*(\d+)\s*(?:[-\u2013]\s*(\d+))?\s*$")
 
 class DraftError(RuntimeError):
     pass
+
+
+class Unavailable(DraftError):
+    """Gemini kept failing with a temporary error; the caller may skip this problem and go on."""
+
+
+RETRY_WAITS = (10, 30, 60)  # seconds to wait before each retry of a temporary Gemini failure
+TEMPORARY = {500, 502, 503, 504}
+
+
+def reason(error):
+    try:
+        return str(json.load(error)["error"]["message"])[:160]
+    except (ValueError, KeyError, TypeError, OSError):
+        return ""
 
 
 class Statement(HTMLParser):
@@ -158,17 +174,32 @@ def ask(key, model, system, contents):
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": key},
     )
-    try:
-        with urlopen(request, timeout=90) as response:
-            result = json.load(response)
-    except HTTPError as error:
-        if error.code == 429:
-            raise DraftError("Gemini rate limit or quota reached. Run --explain-only to resume later.") from None
-        raise DraftError(f"Gemini returned HTTP {error.code}. Check the key and model.") from None
-    except (URLError, TimeoutError):
-        raise DraftError("Could not reach Gemini. Run --explain-only to resume.") from None
-    except ValueError:
-        raise DraftError("Gemini returned an invalid response.") from None
+    result = None
+    for attempt in range(len(RETRY_WAITS) + 1):
+        code, header = None, ""
+        try:
+            with urlopen(request, timeout=90) as response:
+                result = json.load(response)
+            break
+        except HTTPError as error:
+            code, detail = error.code, reason(error)
+            if code != 429 and code not in TEMPORARY:
+                raise DraftError(f"Gemini returned HTTP {code}. Check the key and model. {detail}".strip()) from None
+            problem = f"HTTP {code}" + (f": {detail}" if detail else "")
+            header = error.headers.get("Retry-After", "") if error.headers else ""
+        except (URLError, TimeoutError):
+            problem = "no connection"
+        except ValueError:
+            raise DraftError("Gemini returned an invalid response.") from None
+        if attempt == len(RETRY_WAITS):
+            if code == 429:
+                raise DraftError("Gemini rate limit or quota reached. Run --explain-only to resume later.") from None
+            raise Unavailable(f"Gemini stayed unavailable ({problem}).") from None
+        wait = RETRY_WAITS[attempt]
+        if header.isdigit():
+            wait = max(wait, min(int(header), 120))
+        print(f"  Gemini busy ({problem}). Retrying in {wait}s...", flush=True)
+        time.sleep(wait)
 
     try:
         parts = result["candidates"][0]["content"]["parts"]
@@ -342,12 +373,17 @@ def build_visual(visual, source):
 
 
 def ground(draft, source, lines):
-    steps, issues = check_walkthrough(draft.get("code_walkthrough", []), lines)
-    state, more = check_state(draft.get("state", []), source)
-    issues += more
-    visual, more = build_visual(draft.get("visual", {}) or {}, source)
-    issues += more
-    return steps, state, visual, issues
+    """Return (steps, state, visual lines, serious issues, all issues).
+
+    The code walkthrough is only a private reading check, so a few bad quotes do not
+    trigger a repair round as long as at least two steps verify."""
+    steps, walk = check_walkthrough(draft.get("code_walkthrough", []), lines)
+    state, bad_state = check_state(draft.get("state", []), source)
+    visual, bad_visual = build_visual(draft.get("visual", {}) or {}, source)
+    serious = bad_state + bad_visual
+    if len(steps) < 2:
+        serious += walk or ["code_walkthrough needs at least 2 steps whose quotes appear in the source."]
+    return steps, state, visual, serious, bad_state + bad_visual + walk
 
 
 # ---------------------------------------------------------------- public API
@@ -382,13 +418,13 @@ def generate(problem, source, key, model):
     contents = [{"role": "user", "parts": [{"text": details}]}]
     for attempt in range(1, ATTEMPTS + 1):
         draft = ask(key, model, system, contents)
-        steps, state, visual, issues = ground(draft, source, lines)
-        if not issues or attempt == ATTEMPTS:
+        steps, state, visual, serious, issues = ground(draft, source, lines)
+        if not serious or attempt == ATTEMPTS:
             break
-        print(f"  {len(issues)} check(s) failed, asking Gemini to repair the draft.", flush=True)
+        print(f"  {len(serious)} check(s) failed, asking Gemini to repair the draft.", flush=True)
         feedback = (
             "A script checked your draft against the real source and found these problems:\n"
-            + "\n".join(f"- {issue}" for issue in issues)
+            + "\n".join(f"- {issue}" for issue in serious)
             + "\nReturn the complete corrected JSON. Copy quotes exactly as they appear in the numbered "
               "source. If a visual cannot be made correct, set its kind to none."
         )
@@ -399,7 +435,7 @@ def generate(problem, source, key, model):
     for issue in issues:
         print(f"  dropped: {issue}", flush=True)
     if not steps:
-        print("  warning: no verified code walkthrough, so review this write-up against the code.", flush=True)
+        print("  warning: none of the model's code citations verified, so review this write-up against the code.", flush=True)
     draft.update({"_steps": steps, "_state": state, "_visual": visual})
     return draft
 
@@ -408,19 +444,10 @@ def markdown(problem, draft):
     lines = [
         f"# {problem.id}. {plain(problem.title)}", "",
         f"[Problem]({problem.url}) · [Accepted submission]({problem.submission_url}) · [C++ source](sol.cpp)",
-        "",
+        "", "*AI-assisted write-up. Review the reasoning and complexity against the code.*", "",
         f"**Technique** · {plain(draft['technique'])}", "",
         "## Approach", "", plain(draft["approach"]), "",
     ]
-    steps = draft.get("_steps", [])
-    if steps:
-        lines.extend(["## How the code works", "", "| Lines | Code | What it does |", "| --- | --- | --- |"])
-        for step in steps:
-            start, end = step["start"], step["end"]
-            span = f"{start}" if start == end else f"{start}-{end}"
-            anchor = f"L{start}" if start == end else f"L{start}-L{end}"
-            lines.append(f"| [{span}](sol.cpp#{anchor}) | {code_cell(step['quote'])} | {plain(step['what'])} |")
-        lines.append("")
     state = draft.get("_state", [])
     if state:
         lines.extend(["## State the code keeps", "", "| Name | What it holds |", "| --- | --- |"])

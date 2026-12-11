@@ -8,15 +8,6 @@
 
 We read the number of routers n and the parent pointers, building an undirected tree using the adjacency list g. We then run a depth\-first search starting from router n to traverse the tree and record the parent of each visited node in the parent array. Because the network forms a tree, rooting the DFS at n allows us to find the unique path back to router 1. Finally, we trace from router 1 using the parent array until we reach router n, printing each router along the way.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [19-24](sol.cpp#L19-L24) | <code>cin&gt;&gt;n;</code> | Reads the number of routers and builds the tree representation by adding edges between each router i and its parent p. |
-| [26](sol.cpp#L26) | <code>dfs(n, n);</code> | Starts a depth\-first search from the destination router n, treating n as its own parent initially. |
-| [8-16](sol.cpp#L8-L16) | <code>void dfs(int v, int p){</code> | Recursively explores the tree, marking each visited node and recording its parent in the parent array. |
-| [28-33](sol.cpp#L28-L33) | <code>int u = 1;</code> | Traverses backward from router 1 to router n using the recorded parent pointers and prints the path. |
-
 ## State the code keeps
 
 | Name | What it holds |

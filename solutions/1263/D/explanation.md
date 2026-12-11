@@ -8,16 +8,6 @@
 
 We find the minimum number of password groups needed to guarantee access by grouping passwords that share at least one common letter. We model this as finding connected components in a graph where each password is a vertex. We use a Disjoint Set Union (DSU) data structure with path compression and union by size. For each password, we read its characters and bucket the password's index into a 2D vector v indexed by character ASCII codes. Then, for every letter from 'a' to 'z', we union all pairs of passwords that contain that letter. Finally, we count how many set representatives remain, representing the number of independent equivalent password classes.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [33](sol.cpp#L33) | <code>for(int i=1; i&lt;=n; i++)make_set(i);</code> | Initializes each password as its own disjoint set with size one. |
-| [34-40](sol.cpp#L34-L40) | <code>for(int i=1; i&lt;=n; i++){</code> | Reads each password string and records which indices contain each character by pushing the password index into the corresponding bucket in v. |
-| [42-46](sol.cpp#L42-L46) | <code>for(int i=97; i&lt;=122; i++){</code> | Iterates over ASCII values for lowercase English letters ('a' through 'z') and merges all password indices that share the same letter using union\_set. |
-| [48-49](sol.cpp#L48-L49) | <code>for(int i=1; i&lt;=n; i++)if(p[i]==i)cnt++;</code> | Counts how many set roots exist by checking if an element is its own parent. |
-| [52](sol.cpp#L52) | <code>cout&lt;&lt;cnt&lt;&lt;"\n";</code> | Prints the total number of connected components, which corresponds to the minimum number of passwords needed. |
-
 ## State the code keeps
 
 | Name | What it holds |

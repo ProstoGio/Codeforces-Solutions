@@ -8,12 +8,6 @@
 
 Guess how many pillows Frodo receives. On each side, compute the minimum total by decreasing the count by one per position until it reaches one, then filling the rest with ones. Keep the highest guess whose required total fits the budget.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [27](sol.cpp#L27) | <code>long long sum=p1+p2+x;</code> | Adds the two minimum side totals and Frodo's own pillows. |
-
 ## Why it works
 
 The descending profile is the smallest assignment consistent with Frodo’s count because adjacent counts can differ by at most one and each hobbit must receive a pillow. A larger peak raises or preserves every minimum, so feasibility changes monotonically and supports binary search.

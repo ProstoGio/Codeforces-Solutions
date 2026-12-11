@@ -8,16 +8,6 @@
 
 We maintain a linear basis of the input numbers under the XOR operation. As each number is read from the input, we attempt to reduce it using the existing elements in the basis vector. If the reduced value is non\-zero, we append it to our basis. Once all numbers are processed, the number of distinct XOR sums obtainable from any subsequence equals two raised to the power of the basis size, which we compute and print.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [3-5](sol.cpp#L3-L5) | <code>vector&lt;long long&gt; basis;</code> | Declares the global variables n and the vector basis to store the linear basis elements. |
-| [7-14](sol.cpp#L7-L14) | <code>void add(long long x){</code> | Defines the add function which reduces an element against the current basis and inserts it if non\-zero. |
-| [18-23](sol.cpp#L18-L23) | <code>cin&gt;&gt;n;</code> | Reads the number of elements n, then reads each input element and inserts it into the linear basis using add. |
-| [25-29](sol.cpp#L25-L29) | <code>long long bs=basis.size();</code> | Retrieves the size of the basis and computes 2 raised to the power of the basis size. |
-| [31](sol.cpp#L31) | <code>cout&lt;&lt;ans;</code> | Prints the final computed answer representing the number of distinct XOR subsequences. |
-
 ## State the code keeps
 
 | Name | What it holds |

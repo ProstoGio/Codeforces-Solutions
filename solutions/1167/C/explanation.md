@@ -8,17 +8,6 @@
 
 We use a Disjoint Set Union data structure to find the connected components of users belonging to the same friend groups. First, we initialize each user as an individual set of size one using make\_set. For each friend group, we read the members and take the union of the first member with all subsequent members using union\_set. After processing all groups, every user's connected component forms a disjoint set whose size is tracked in siz. Finally, for each user, we find their set representative and output the corresponding size.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [7-10](sol.cpp#L7-L10) | <code>void make_set(int v){</code> | Initializes each user to be their own set with a size of one. |
-| [12-17](sol.cpp#L12-L17) | <code>int find_set(int v){</code> | Finds the representative of the set containing user v with path compression. |
-| [19-27](sol.cpp#L19-L27) | <code>void union_set(int a, int b){</code> | Unites the sets containing users a and b by size. |
-| [32-33](sol.cpp#L32-L33) | <code>cin&gt;&gt;n&gt;&gt;m;</code> | Reads the number of users and groups, then initializes the DSU for each user. |
-| [35-49](sol.cpp#L35-L49) | <code>for(int i=0; i&lt;m; i++){</code> | Reads each friend group and merges all users in the group into the same set. |
-| [51-55](sol.cpp#L51-L55) | <code>for(int i=1; i&lt;=n; i++){</code> | Queries the size of the set for each user and prints the result. |
-
 ## State the code keeps
 
 | Name | What it holds |

@@ -8,15 +8,6 @@
 
 The code reads three integers a, b, and x for each test case. It then builds two vectors, a1 and b1, by successively dividing a and b by x until they become zero. Each division step corresponds to an operation, so the index in the vector represents the number of division steps taken to reach that value. Finally, it uses a nested loop to check every possible pair of values from a1 and b1, computing the cost as the sum of their indices plus the absolute difference between the values, and outputs the minimum cost found.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [8-12](sol.cpp#L8-L12) | <code>cin&gt;&gt;t;</code> | Reads the number of test cases and loops through each test case by reading a, b, and x. |
-| [13-24](sol.cpp#L13-L24) | <code>vector&lt;int&gt; a1;</code> | Generates the sequence of numbers by repeatedly integer dividing a by x until it reaches zero, storing each step in a1. |
-| [36-41](sol.cpp#L36-L41) | <code>int answer=INT_MAX;</code> | Iterates through all pairs of elements from a1 and b1 to find the minimum combined cost of operations and absolute difference. |
-| [42](sol.cpp#L42) | <code>cout&lt;&lt;answer&lt;&lt;"\n";</code> | Prints the minimum answer found for the current test case. |
-
 ## State the code keeps
 
 | Name | What it holds |

@@ -8,14 +8,6 @@
 
 The code processes multiple test cases. For each test case, it reads an integer representing the string length and the string itself. It then counts the total occurrences of opening brackets '(' and closing brackets ')'. Finally, it compares the two counts and outputs YES if they are equal and NO otherwise.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-11](sol.cpp#L5-L11) | <code>cin&gt;&gt;t;</code> | Reads the number of test cases and loops to process each string length and string. |
-| [12-16](sol.cpp#L12-L16) | <code>int cnt1=0, cnt2=0;</code> | Initializes counters for opening and closing brackets and iterates over the string to count each type. |
-| [17-21](sol.cpp#L17-L21) | <code>if(cnt1!=cnt2){</code> | Compares the counts of opening and closing brackets, printing NO if they differ and YES if they are equal. |
-
 ## State the code keeps
 
 | Name | What it holds |

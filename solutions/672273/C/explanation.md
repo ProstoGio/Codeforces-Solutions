@@ -8,17 +8,6 @@
 
 The program calculates the total cost of representing a sequence of n integers starting from s. First, it sets up the upper bound r = s + n \- 1 and lower bound l = s. It counts the frequency of each decimal digit from 1 to r using digit DP or place\-value combinatorics implemented in function f, saves the result, and then subtracts the frequencies of numbers from 1 to l \- 1. Finally, it multiplies each digit's net frequency in the range \[l, r\] by its weight defined in vector p, sums the products, and prints the total cost.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [7-17](sol.cpp#L7-L17) | <code>void fill(vector&lt;long long&gt; &amp;tmp){</code> | Precomputes powers of ten from 10^0 up to 10^17 and stores them in temp. |
-| [19-52](sol.cpp#L19-L52) | <code>void f(long long x){</code> | Counts the occurrences of each decimal digit across all integers from 1 up to x by iterating through each digit position. |
-| [54-64](sol.cpp#L54-L64) | <code>p.push_back(6);</code> | Populates the vector p with the segment\-display or cost weights associated with digits 0 through 9. |
-| [66-69](sol.cpp#L66-L69) | <code>l=s; r=s+n-1;</code> | Defines the inclusive range \[l, r\] of numbers from s to s + n \- 1 and computes digit frequencies up to r. |
-| [70-77](sol.cpp#L70-L77) | <code>f(l-1);</code> | Computes digit frequencies up to l \- 1 and subtracts them from the frequencies of r to get the counts in the range. |
-| [78-82](sol.cpp#L78-L82) | <code>for(int i=0; i&lt;=9; i++){</code> | Multiplies each digit's frequency by its corresponding weight in p, sums them up, and prints the answer. |
-
 ## State the code keeps
 
 | Name | What it holds |

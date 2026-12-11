@@ -8,16 +8,6 @@
 
 We read the number of test cases and loop through each test case. For each test case, we read the three integers representing the pile sizes and store them in a vector. We sort the vector in ascending order. Finally, we check if the difference between the maximum and minimum elements equals 2 and the middle element is equal to the maximum element minus 1, which corresponds to checking if the three numbers are consecutive integers. We print Yes if the condition holds and No otherwise.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-6](sol.cpp#L5-L6) | <code>int t; cin&gt;&gt;t; while(t--){</code> | Reads the number of test cases and loops over each test case. |
-| [7-8](sol.cpp#L7-L8) | <code>int a, b, c; cin&gt;&gt;a&gt;&gt;b&gt;&gt;c;</code> | Reads three integer values representing the sizes of the three piles. |
-| [9-12](sol.cpp#L9-L12) | <code>vector&lt;int&gt; v; v.push_back(a); v.push_back(b); v.push_back(c);</code> | Stores the three pile sizes inside a vector. |
-| [14](sol.cpp#L14) | <code>sort(v.begin(), v.end());</code> | Sorts the three pile sizes in ascending order. |
-| [15-19](sol.cpp#L15-L19) | <code>if(v[2]-v[0]==2 &amp;&amp; v[1]==v[2]-1){ cout&lt;&lt;"Yes\n"; }else{ cout&lt;&lt;"No\n"; }</code> | Checks if the sorted elements form a consecutive sequence of three integers, printing Yes if they do and No otherwise. |
-
 ## State the code keeps
 
 | Name | What it holds |

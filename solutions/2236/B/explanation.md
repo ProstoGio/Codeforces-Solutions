@@ -8,16 +8,6 @@
 
 The solution simulates a greedy left\-to\-right pass across the string grouped into k independent residue classes. For each starting offset j from 0 to k\-1, the code steps through the string with increments of k. Whenever it encounters a character '1', it turns it into '0' and propagates a flip to the next character at distance k. After processing all remainder classes, it checks if every character in the string has been reduced to '0', printing YES if successful and NO otherwise.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-9](sol.cpp#L5-L9) | <code>int t; cin&gt;&gt;t; while(t--){ int n, k; cin&gt;&gt;n&gt;&gt;k;</code> | Reads the number of test cases, and for each test case reads the string length n and interval offset k. |
-| [10-11](sol.cpp#L10-L11) | <code>string s; cin&gt;&gt;s;</code> | Reads the binary string s of length n. |
-| [12-19](sol.cpp#L12-L19) | <code>for(int j=0; j&lt;k; j++){ for(int t=j; t&lt;n-k; t+=k){</code> | Iterates through remainder classes j from 0 to k\-1, and sweeps each stride from left to right. |
-| [14-17](sol.cpp#L14-L17) | <code>if(s[t]=='1'){ s[t]='0'; s[t+k]=(s[t+k]=='1') ? '0' : '1'; }</code> | If the current character is '1', resets it to '0' and flips the character at distance k. |
-| [21-26](sol.cpp#L21-L26) | <code>int cnt=0; for(int i=0; i&lt;n; i++){ if(s[i]=='0')cnt++; } if(cnt==n)cout&lt;&lt;"YES\n";</code> | Counts the number of '0' characters in the modified string and prints YES if all characters became '0', otherwise NO. |
-
 ## State the code keeps
 
 | Name | What it holds |

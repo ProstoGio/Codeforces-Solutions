@@ -8,15 +8,6 @@
 
 The problem asks for the minimum number of additional snow drifts needed to connect all existing drifts, where two drifts are connected if they share an x\-coordinate or a y\-coordinate. We model the snow drifts as nodes in a graph and use a Disjoint Set Union (DSU) data structure. For each pair of snow drifts, we check if they share either their x or y coordinate; if they do, we call union\_set to merge their connected components. After processing all pairs, we count the number of connected components by counting how many nodes are their own parents. The minimum number of new drifts required to connect everything is the number of connected components minus one.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [31-32](sol.cpp#L31-L32) | <code>cin&gt;&gt;n; for(int i=1; i&lt;=n; i++)make_set(i);</code> | Reads the number of snow drifts and initializes each drift as its own set in the DSU structures. |
-| [33-39](sol.cpp#L33-L39) | <code>v.push_back(coords);</code> | Reads the coordinates of each snow drift and stores them in a vector of pairs. |
-| [41-51](sol.cpp#L41-L51) | <code>if(coord1.first==coord2.first &#124;&#124; coord1.second==coord2.second){ union_set(u1, u2); }</code> | Compares every pair of snow drifts and unites their sets if they share either an x or y coordinate. |
-| [53-59](sol.cpp#L53-L59) | <code>int qnt=0; for(int i=1; i&lt;=n; i++){ if(p[i]==i)qnt++; // cout&lt;&lt;p[i]&lt;&lt;</code> | Counts the number of connected components by finding how many nodes are their own parent (roots), and outputs that count minus one. |
-
 ## State the code keeps
 
 | Name | What it holds |

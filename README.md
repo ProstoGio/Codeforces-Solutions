@@ -8,7 +8,7 @@
 
 ![problems solved](https://img.shields.io/badge/problems%20solved-97-brightgreen)
 ![contests](https://img.shields.io/badge/contests-67-orange)
-![write-ups](https://img.shields.io/badge/write--ups-65-purple)
+![write-ups](https://img.shields.io/badge/write--ups-97-purple)
 ![language](https://img.shields.io/badge/language-C%2B%2B-blue)
 ![platform](https://img.shields.io/badge/platform-Codeforces-1f8acb)
 
@@ -151,8 +151,8 @@ Open a round to see its problems by letter.
 | ---: | --- | ---: | ---: |
 | 678789 | [Contest 678789](solutions/678789/README.md) | 2 | 2 |
 | 672273 | [Contest 672273](solutions/672273/README.md) | 3 | 3 |
-| 647134 | [Contest 647134](solutions/647134/README.md) | 4 | 0 |
-| 617112 | [Contest 617112](solutions/617112/README.md) | 5 | 0 |
+| 647134 | [Contest 647134](solutions/647134/README.md) | 4 | 4 |
+| 617112 | [Contest 617112](solutions/617112/README.md) | 5 | 5 |
 | 106398 | [Отбор на ВКОШП.Junior 2026](solutions/106398/README.md) | 4 | 4 |
 | 105974 | [Introductory Problems: XOR Basis](solutions/105974/README.md) | 2 | 2 |
 | 105719 | [Innopolis Open 2024\-2025. Final round](solutions/105719/README.md) | 1 | 1 |
@@ -162,21 +162,21 @@ Open a round to see its problems by letter.
 | 2227 | [Codeforces Round 1096 (Div. 3)](solutions/2227/README.md) | 2 | 2 |
 | 2214 | [April Fools Day Contest 2026](solutions/2214/README.md) | 6 | 6 |
 | 2178 | [Good Bye 2025](solutions/2178/README.md) | 1 | 1 |
-| 2167 | [Codeforces Round 1062 (Div. 4)](solutions/2167/README.md) | 3 | 0 |
-| 2156 | [Codeforces Round 1061 (Div. 2)](solutions/2156/README.md) | 1 | 0 |
-| 2095 | [April Fools Day Contest 2025](solutions/2095/README.md) | 1 | 0 |
-| 2072 | [Codeforces Round 1006 (Div. 3)](solutions/2072/README.md) | 1 | 0 |
-| 2060 | [Codeforces Round 998 (Div. 3)](solutions/2060/README.md) | 1 | 0 |
-| 2050 | [Codeforces Round 991 (Div. 3)](solutions/2050/README.md) | 1 | 0 |
-| 2014 | [Codeforces Round 974 (Div. 3)](solutions/2014/README.md) | 1 | 0 |
-| 1968 | [Codeforces Round 943 (Div. 3)](solutions/1968/README.md) | 2 | 0 |
-| 1950 | [Codeforces Round 937 (Div. 4)](solutions/1950/README.md) | 1 | 0 |
-| 1933 | [Codeforces Round 929 (Div. 3)](solutions/1933/README.md) | 2 | 0 |
-| 1850 | [Codeforces Round 886 (Div. 4)](solutions/1850/README.md) | 1 | 0 |
-| 1843 | [Codeforces Round 881 (Div. 3)](solutions/1843/README.md) | 2 | 0 |
+| 2167 | [Codeforces Round 1062 (Div. 4)](solutions/2167/README.md) | 3 | 3 |
+| 2156 | [Codeforces Round 1061 (Div. 2)](solutions/2156/README.md) | 1 | 1 |
+| 2095 | [April Fools Day Contest 2025](solutions/2095/README.md) | 1 | 1 |
+| 2072 | [Codeforces Round 1006 (Div. 3)](solutions/2072/README.md) | 1 | 1 |
+| 2060 | [Codeforces Round 998 (Div. 3)](solutions/2060/README.md) | 1 | 1 |
+| 2050 | [Codeforces Round 991 (Div. 3)](solutions/2050/README.md) | 1 | 1 |
+| 2014 | [Codeforces Round 974 (Div. 3)](solutions/2014/README.md) | 1 | 1 |
+| 1968 | [Codeforces Round 943 (Div. 3)](solutions/1968/README.md) | 2 | 2 |
+| 1950 | [Codeforces Round 937 (Div. 4)](solutions/1950/README.md) | 1 | 1 |
+| 1933 | [Codeforces Round 929 (Div. 3)](solutions/1933/README.md) | 2 | 2 |
+| 1850 | [Codeforces Round 886 (Div. 4)](solutions/1850/README.md) | 1 | 1 |
+| 1843 | [Codeforces Round 881 (Div. 3)](solutions/1843/README.md) | 2 | 2 |
 | 1676 | [Codeforces Round 790 (Div. 4)](solutions/1676/README.md) | 1 | 1 |
-| 1594 | [Codeforces Round 747 (Div. 2)](solutions/1594/README.md) | 1 | 0 |
-| 1520 | [Codeforces Round 719 (Div. 3)](solutions/1520/README.md) | 1 | 0 |
+| 1594 | [Codeforces Round 747 (Div. 2)](solutions/1594/README.md) | 1 | 1 |
+| 1520 | [Codeforces Round 719 (Div. 3)](solutions/1520/README.md) | 1 | 1 |
 | 1433 | [Codeforces Round 677 (Div. 3)](solutions/1433/README.md) | 1 | 1 |
 | 1263 | [Codeforces Round 603 (Div. 2)](solutions/1263/README.md) | 1 | 1 |
 | 1195 | [Codeforces Round 574 (Div. 2)](solutions/1195/README.md) | 1 | 1 |
@@ -184,14 +184,14 @@ Open a round to see its problems by letter.
 | 1057 | [Mail.Ru Cup 2018 \- Practice Round](solutions/1057/README.md) | 1 | 1 |
 | 1033 | [Lyft Level 5 Challenge 2018 \- Elimination Round](solutions/1033/README.md) | 1 | 1 |
 | 1020 | [Codeforces Round 503 (by SIS, Div. 2)](solutions/1020/README.md) | 1 | 1 |
-| 1003 | [Codeforces Round 494 (Div. 3)](solutions/1003/README.md) | 1 | 0 |
-| 978 | [Codeforces Round 481 (Div. 3)](solutions/978/README.md) | 1 | 0 |
-| 977 | [Codeforces Round 479 (Div. 3)](solutions/977/README.md) | 1 | 0 |
+| 1003 | [Codeforces Round 494 (Div. 3)](solutions/1003/README.md) | 1 | 1 |
+| 978 | [Codeforces Round 481 (Div. 3)](solutions/978/README.md) | 1 | 1 |
+| 977 | [Codeforces Round 479 (Div. 3)](solutions/977/README.md) | 1 | 1 |
 | 939 | [Codeforces Round 464 (Div. 2)](solutions/939/README.md) | 1 | 1 |
 | 902 | [Codeforces Round 453 (Div. 2)](solutions/902/README.md) | 1 | 1 |
 | 893 | [Educational Codeforces Round 33 (Rated for Div. 2)](solutions/893/README.md) | 1 | 1 |
 | 862 | [Codeforces Round 435 (Div. 2)](solutions/862/README.md) | 1 | 1 |
-| 791 | [Codeforces Round 405 (rated, Div. 2, based on VK Cup 2017 Round 1)](solutions/791/README.md) | 1 | 0 |
+| 791 | [Codeforces Round 405 (rated, Div. 2, based on VK Cup 2017 Round 1)](solutions/791/README.md) | 1 | 1 |
 | 760 | [Codeforces Round 393 (Div. 2) (8VC Venture Cup 2017 \- Final Round Div. 2 Edition)](solutions/760/README.md) | 1 | 1 |
 | 755 | [8VC Venture Cup 2017 \- Elimination Round](solutions/755/README.md) | 1 | 1 |
 | 734 | [Codeforces Round 379 (Div. 2)](solutions/734/README.md) | 1 | 1 |

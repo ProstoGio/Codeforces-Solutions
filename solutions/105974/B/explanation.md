@@ -8,16 +8,6 @@
 
 The program processes a sequence of queries maintaining a linear basis of inserted numbers. For each query of type 1, a new value is inserted into the basis using Gaussian elimination, keeping the basis in a reduced row echelon form. For a query of type 2, non\-zero basis elements are collected into a vector, and if the requested rank does not exceed the total number of distinct XOR values, the k\-th XOR sum is computed and printed; otherwise, it outputs \-1.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [10-18](sol.cpp#L10-L18) | <code>long long kth_xor(long long k){</code> | Constructs the k\-th smallest XOR sum using the basis elements stored in v based on the binary representation of k. |
-| [27-28](sol.cpp#L27-L28) | <code>a.push_back(val);</code> | Appends the new element to the sequence a when the query type ind equals 1. |
-| [29-49](sol.cpp#L29-L49) | <code>for(long long j=d-1; j&gt;=0; j--){</code> | Inserts val into the linear basis, reducing it and maintaining a reduced row echelon form across basis. |
-| [52-57](sol.cpp#L52-L57) | <code>for(int i=0; i&lt;64; i++){</code> | Extracts all non\-zero basis elements into the vector v before answering a query. |
-| [61-62](sol.cpp#L61-L62) | <code>if(val&gt;(1LL&lt;&lt;sz))cout&lt;&lt;-1&lt;&lt;endl;</code> | Checks if the requested rank exceeds the total number of distinct XOR sums, returning \-1 or the computed XOR sum. |
-
 ## State the code keeps
 
 | Name | What it holds |

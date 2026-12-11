@@ -8,12 +8,6 @@
 
 Count how many of the recorded games Danik won. The input has only Anton and Danik wins, so Anton’s count is the total number of games minus Danik’s count. Compare the two totals to choose the output.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [11](sol.cpp#L11) | <code>if(DorA[i]=='D')d++;</code> | Increments Danik's count for each D. |
-
 ## Why it works
 
 Every game contributes to exactly one player’s count. The larger count decides the winner, and equality produces Friendship.

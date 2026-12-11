@@ -8,15 +8,6 @@
 
 For each test case, the program reads three integers a, b, and c. It computes their bitwise XOR sum and stores it in variable d. It then places the three integers into a vector and sorts them so that the median element is at index 1. Finally, it subtracts the median element v\[1\] from d and prints the difference.
 
-## How the code works
-
-| Lines | Code | What it does |
-| --- | --- | --- |
-| [5-7](sol.cpp#L5-L7) | <code>cin&gt;&gt;t; while(t--){</code> | Reads the number of test cases and processes each one. |
-| [8-10](sol.cpp#L8-L10) | <code>int a, b, c; cin&gt;&gt;a&gt;&gt;b&gt;&gt;c; int d=a^b^c;</code> | Reads three integers and computes their cumulative XOR sum d. |
-| [11-12](sol.cpp#L11-L12) | <code>vector&lt;int&gt; v={a,b,c}; sort(v.begin(), v.end());</code> | Stores the integers in a vector and sorts them in ascending order. |
-| [13-15](sol.cpp#L13-L15) | <code>int answer=d-v[1]; cout&lt;&lt;answer&lt;&lt;"\n";</code> | Subtracts the median element v\[1\] from d and prints the resulting answer. |
-
 ## State the code keeps
 
 | Name | What it holds |
