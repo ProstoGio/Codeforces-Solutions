@@ -1,0 +1,13 @@
+{
+  "contest": 103,
+  "index": "B",
+  "title": "Cthulhu",
+  "rating": 1500,
+  "tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs"
+  ],
+  "submission": 401858985,
+  "submitted_in": 103
+}

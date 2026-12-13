@@ -5,6 +5,7 @@ Solved problems tagged `trees`, from [Codeforces Solutions](../../README.md).
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
 | [25D](../../solutions/25/D/README.md) | Roads not only in Berland | 1900 | dsu, graphs, trees |
+| [580C](../../solutions/580/C/README.md) | Kefa and Park | 1500 | dfs and similar, graphs, trees |
 | [755C](../../solutions/755/C/README.md) | PolandBall and Forest | 1300 | dfs and similar, dsu, graphs, interactive, trees |
 | [862B](../../solutions/862/B/README.md) | Mahmoud and Ehab and the bipartiteness | 1300 | dfs and similar, graphs, trees |
 | [1676G](../../solutions/1676/G/README.md) | White\-Black Balanced Subtrees | 1300 | dfs and similar, dp, graphs, trees |

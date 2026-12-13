@@ -5,6 +5,9 @@ Solved problems tagged `dfs and similar`, from [Codeforces Solutions](../../READ
 | # | Problem | Rating | Tags |
 | --- | --- | ---: | --- |
 | [939D](../../solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
+| [103B](../../solutions/103/B/README.md) | Cthulhu | 1500 | dfs and similar, dsu, graphs |
+| [580C](../../solutions/580/C/README.md) | Kefa and Park | 1500 | dfs and similar, graphs, trees |
+| [977E](../../solutions/977/E/README.md) | Cyclic Components | 1500 | dfs and similar, dsu, graphs |
 | [1263D](../../solutions/1263/D/README.md) | Secret Passwords | 1500 | dfs and similar, dsu, graphs |
 | [277A](../../solutions/277/A/README.md) | Learning Languages | 1400 | dfs and similar, dsu |
 | [445B](../../solutions/445/B/README.md) | DZY Loves Chemistry | 1400 | dfs and similar, dsu, greedy |

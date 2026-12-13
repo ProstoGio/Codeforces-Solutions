@@ -1,0 +1,13 @@
+{
+  "contest": 977,
+  "index": "E",
+  "title": "Cyclic Components",
+  "rating": 1500,
+  "tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs"
+  ],
+  "submission": 401890064,
+  "submitted_in": 977
+}

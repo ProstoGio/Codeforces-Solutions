@@ -6,9 +6,9 @@
 
 <!-- BADGES:START -->
 
-![problems solved](https://img.shields.io/badge/problems%20solved-97-brightgreen)
-![contests](https://img.shields.io/badge/contests-67-orange)
-![write-ups](https://img.shields.io/badge/write--ups-97-purple)
+![problems solved](https://img.shields.io/badge/problems%20solved-100-brightgreen)
+![contests](https://img.shields.io/badge/contests-69-orange)
+![write-ups](https://img.shields.io/badge/write--ups-100-purple)
 ![language](https://img.shields.io/badge/language-C%2B%2B-blue)
 ![platform](https://img.shields.io/badge/platform-Codeforces-1f8acb)
 
@@ -44,7 +44,10 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 | [617112E](solutions/617112/E/README.md) | King's Path | 1800 | — |
 | [722C](solutions/722/C/README.md) | Destroying Array | 1600 | data structures, dsu |
 | [939D](solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
+| [103B](solutions/103/B/README.md) | Cthulhu | 1500 | dfs and similar, dsu, graphs |
+| [580C](solutions/580/C/README.md) | Kefa and Park | 1500 | dfs and similar, graphs, trees |
 | [760B](solutions/760/B/README.md) | Frodo and pillows | 1500 | binary search, greedy |
+| [977E](solutions/977/E/README.md) | Cyclic Components | 1500 | dfs and similar, dsu, graphs |
 | [1263D](solutions/1263/D/README.md) | Secret Passwords | 1500 | dfs and similar, dsu, graphs |
 | [617112D](solutions/617112/D/README.md) | Ping\-Pong (Easy Version) | 1500 | — |
 | [277A](solutions/277/A/README.md) | Learning Languages | 1400 | dfs and similar, dsu |
@@ -86,15 +89,15 @@ Every solved problem, sorted from easiest to hardest by Codeforces rating.
 | [978A](solutions/978/A/README.md) | Remove Duplicates | 800 | implementation |
 | [1003A](solutions/1003/A/README.md) | Polycarp's Pockets | 800 | implementation |
 | [1520A](solutions/1520/A/README.md) | Do Not Be Distracted\! | 800 | brute force, implementation |
-| [1843A](solutions/1843/A/README.md) | Sasha and Array Coloring | 800 | greedy, sortings, two pointers |
-| [1843C](solutions/1843/C/README.md) | Sum in Binary Tree | 800 | bitmasks, combinatorics, math, trees |
-| [1850A](solutions/1850/A/README.md) | To My Critics | 800 | implementation, sortings |
 
 <details>
-<summary><b>Show 47 more problems</b></summary>
+<summary><b>Show 50 more problems</b></summary>
 
 | # | Problem | Rating | Topics |
 | --- | --- | ---: | --- |
+| [1843A](solutions/1843/A/README.md) | Sasha and Array Coloring | 800 | greedy, sortings, two pointers |
+| [1843C](solutions/1843/C/README.md) | Sum in Binary Tree | 800 | bitmasks, combinatorics, math, trees |
+| [1850A](solutions/1850/A/README.md) | To My Critics | 800 | implementation, sortings |
 | [1933A](solutions/1933/A/README.md) | Turtle Puzzle: Rearrange and Negate | 800 | greedy, math, sortings |
 | [1933B](solutions/1933/B/README.md) | Turtle Math: Fast Three Task | 800 | implementation, math, number theory |
 | [1950A](solutions/1950/A/README.md) | Stair, Peak, or Neither? | 800 | implementation |
@@ -184,7 +187,7 @@ Open a round to see its problems by letter.
 | 1843 | [Codeforces Round 881 (Div. 3)](solutions/1843/README.md) | 2 | 2 |
 
 <details>
-<summary><b>Show 42 more contests</b></summary>
+<summary><b>Show 44 more contests</b></summary>
 
 | Contest | Round | Solved | Write-ups |
 | ---: | --- | ---: | ---: |
@@ -200,7 +203,7 @@ Open a round to see its problems by letter.
 | 1020 | [Codeforces Round 503 (by SIS, Div. 2)](solutions/1020/README.md) | 1 | 1 |
 | 1003 | [Codeforces Round 494 (Div. 3)](solutions/1003/README.md) | 1 | 1 |
 | 978 | [Codeforces Round 481 (Div. 3)](solutions/978/README.md) | 1 | 1 |
-| 977 | [Codeforces Round 479 (Div. 3)](solutions/977/README.md) | 1 | 1 |
+| 977 | [Codeforces Round 479 (Div. 3)](solutions/977/README.md) | 2 | 2 |
 | 939 | [Codeforces Round 464 (Div. 2)](solutions/939/README.md) | 1 | 1 |
 | 902 | [Codeforces Round 453 (Div. 2)](solutions/902/README.md) | 1 | 1 |
 | 893 | [Educational Codeforces Round 33 (Rated for Div. 2)](solutions/893/README.md) | 1 | 1 |
@@ -211,6 +214,7 @@ Open a round to see its problems by letter.
 | 734 | [Codeforces Round 379 (Div. 2)](solutions/734/README.md) | 1 | 1 |
 | 722 | [Intel Code Challenge Elimination Round (Div. 1 + Div. 2, combined)](solutions/722/README.md) | 1 | 1 |
 | 706 | [Codeforces Round 367 (Div. 2)](solutions/706/README.md) | 1 | 1 |
+| 580 | [Codeforces Round 321 (Div. 2)](solutions/580/README.md) | 1 | 1 |
 | 579 | [Codeforces Round 320 (Div. 2) \[Bayan Thanks\-Round\]](solutions/579/README.md) | 1 | 1 |
 | 546 | [Codeforces Round 304 (Div. 2)](solutions/546/README.md) | 1 | 1 |
 | 522 | [VK Cup 2015 \- Qualification Round 1](solutions/522/README.md) | 1 | 1 |
@@ -225,6 +229,7 @@ Open a round to see its problems by letter.
 | 277 | [Codeforces Round 170 (Div. 1)](solutions/277/README.md) | 1 | 1 |
 | 217 | [Codeforces Round 134 (Div. 1)](solutions/217/README.md) | 1 | 1 |
 | 115 | [Codeforces Beta Round 87 (Div. 1 Only)](solutions/115/README.md) | 1 | 1 |
+| 103 | [Codeforces Beta Round 80 (Div. 1 Only)](solutions/103/README.md) | 1 | 1 |
 | 71 | [Codeforces Beta Round 65 (Div. 2)](solutions/71/README.md) | 1 | 1 |
 | 59 | [Codeforces Beta Round 55 (Div. 2)](solutions/59/README.md) | 1 | 1 |
 | 25 | [Codeforces Beta Round 25 (Div. 2 Only)](solutions/25/README.md) | 1 | 1 |
@@ -253,11 +258,11 @@ Topics use official Codeforces tags, and a problem can appear under more than on
 | [communication](by-topic/communication/README.md) | 1 |
 | [constructive algorithms](by-topic/constructive-algorithms/README.md) | 4 |
 | [data structures](by-topic/data-structures/README.md) | 1 |
-| [dfs and similar](by-topic/dfs-and-similar/README.md) | 18 |
+| [dfs and similar](by-topic/dfs-and-similar/README.md) | 21 |
 | [dp](by-topic/dp/README.md) | 6 |
-| [dsu](by-topic/dsu/README.md) | 10 |
+| [dsu](by-topic/dsu/README.md) | 12 |
 | [graph matchings](by-topic/graph-matchings/README.md) | 1 |
-| [graphs](by-topic/graphs/README.md) | 16 |
+| [graphs](by-topic/graphs/README.md) | 19 |
 | [greedy](by-topic/greedy/README.md) | 19 |
 | [implementation](by-topic/implementation/README.md) | 27 |
 | [interactive](by-topic/interactive/README.md) | 1 |
@@ -267,7 +272,7 @@ Topics use official Codeforces tags, and a problem can appear under more than on
 | [sortings](by-topic/sortings/README.md) | 7 |
 | [string suffix structures](by-topic/string-suffix-structures/README.md) | 1 |
 | [strings](by-topic/strings/README.md) | 11 |
-| [trees](by-topic/trees/README.md) | 8 |
+| [trees](by-topic/trees/README.md) | 9 |
 | [two pointers](by-topic/two-pointers/README.md) | 3 |
 | [Untagged](by-topic/untagged/README.md) | 23 |
 

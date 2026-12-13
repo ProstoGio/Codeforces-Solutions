@@ -12,11 +12,11 @@ Problems from [Codeforces Solutions](../README.md) grouped by Codeforces tag. A 
 | [communication](communication/README.md) | 1 |
 | [constructive algorithms](constructive-algorithms/README.md) | 4 |
 | [data structures](data-structures/README.md) | 1 |
-| [dfs and similar](dfs-and-similar/README.md) | 18 |
+| [dfs and similar](dfs-and-similar/README.md) | 21 |
 | [dp](dp/README.md) | 6 |
-| [dsu](dsu/README.md) | 10 |
+| [dsu](dsu/README.md) | 12 |
 | [graph matchings](graph-matchings/README.md) | 1 |
-| [graphs](graphs/README.md) | 16 |
+| [graphs](graphs/README.md) | 19 |
 | [greedy](greedy/README.md) | 19 |
 | [implementation](implementation/README.md) | 27 |
 | [interactive](interactive/README.md) | 1 |
@@ -26,7 +26,7 @@ Problems from [Codeforces Solutions](../README.md) grouped by Codeforces tag. A 
 | [sortings](sortings/README.md) | 7 |
 | [string suffix structures](string-suffix-structures/README.md) | 1 |
 | [strings](strings/README.md) | 11 |
-| [trees](trees/README.md) | 8 |
+| [trees](trees/README.md) | 9 |
 | [two pointers](two-pointers/README.md) | 3 |
 | [Untagged](untagged/README.md) | 23 |
 

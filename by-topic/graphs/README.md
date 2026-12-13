@@ -7,6 +7,9 @@ Solved problems tagged `graphs`, from [Codeforces Solutions](../../README.md).
 | [20C](../../solutions/20/C/README.md) | Dijkstra? | 1900 | graphs, shortest paths |
 | [25D](../../solutions/25/D/README.md) | Roads not only in Berland | 1900 | dsu, graphs, trees |
 | [939D](../../solutions/939/D/README.md) | Love Rescue | 1600 | dfs and similar, dsu, graphs, greedy, strings |
+| [103B](../../solutions/103/B/README.md) | Cthulhu | 1500 | dfs and similar, dsu, graphs |
+| [580C](../../solutions/580/C/README.md) | Kefa and Park | 1500 | dfs and similar, graphs, trees |
+| [977E](../../solutions/977/E/README.md) | Cyclic Components | 1500 | dfs and similar, dsu, graphs |
 | [1263D](../../solutions/1263/D/README.md) | Secret Passwords | 1500 | dfs and similar, dsu, graphs |
 | [1167C](../../solutions/1167/C/README.md) | News Distribution | 1400 | dfs and similar, dsu, graphs |
 | [755C](../../solutions/755/C/README.md) | PolandBall and Forest | 1300 | dfs and similar, dsu, graphs, interactive, trees |
